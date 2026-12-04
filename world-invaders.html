@@ -871,13 +871,15 @@ function tickScontri(dtM) {
       const s = st(a.stato) || st(b.stato);
       if (!s) continue;
       a.combatte = b.combatte = true;
-      const bonusA = a.owner === s.owner ? difesa(s) : 1;
-      const bonusB = b.owner === s.owner ? difesa(s) : 1;
-      const fa = a.n * bonusA * (0.9 + 0.2 * Math.random());
-      const fb = b.n * bonusB * (0.9 + 0.2 * Math.random());
-      const tot = fa + fb || 1;
-      a.n -= Math.min(a.n, (a.n * K_SCONTRO * (fb / tot) + 60) * dtM);
-      b.n -= Math.min(b.n, (b.n * K_SCONTRO * (fa / tot) + 60) * dtM);
+      // chi difende in casa propria infligge piu' perdite e ne subisce meno:
+      // con bonus d, l'invasore perde circa d al quadrato volte di piu' a parita' di forze
+      const dA = a.owner === s.owner ? difesa(s) : 1;
+      const dB = b.owner === s.owner ? difesa(s) : 1;
+      const c = K_SCONTRO * 0.35;
+      const perdA = (c * b.n * dB / dA * (0.85 + 0.3 * Math.random()) + 60) * dtM;
+      const perdB = (c * a.n * dA / dB * (0.85 + 0.3 * Math.random()) + 60) * dtM;
+      a.n -= Math.min(a.n, perdA);
+      b.n -= Math.min(b.n, perdB);
       danneggia(s, 0.4 * dtM);
     }
   }
