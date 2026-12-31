@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limonata S.r.l.</title>
+<meta name="claude:search" content="Gioco gestionale in italiano, tipo tycoon o lemonade stand: parti da un banchetto di limonate con 5.000 € e cresci fino a chioschi, bar, limoneto e stabilimento. Ogni settimana scegli scorte, ricetta, prezzi, personale, prestiti e alleanze con catene rivali. Usa prezzi e tasse italiane realistici e spiega fatturato, margine, utile netto, IVA e ammortamento. Grafica illustrata giallo limone e blu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gia:#ffd61f;--gia2:#fff3b0;--blu:#12306e;--blu2:#1f4fa8;--cor:#e8452c;--ver:#1f8a4c;--ink:#10214a;--mut:#53607f;--lin:#d8deec;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--blu)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,'Segoe UI',system-ui,sans-serif;overflow-x:clip;padding-bottom:84px;font-variant-numeric:tabular-nums}
+h1,h2,h3,.num{font-family:'Lilita One',Figtree,'Arial Black',sans-serif;font-weight:400;line-height:1.08;margin:0}
+h2{font-size:25px;margin-bottom:6px}h3{font-size:19px}
+p{margin:0 0 10px;max-width:70ch}
+.w{max-width:1160px;margin:auto;padding-inline:16px}
+header{background:var(--gia)}
+header .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-block:10px}
+h1{font-size:30px}header small{display:block;font:600 14px Figtree,sans-serif}
+.stat{display:flex;gap:8px 26px;flex-wrap:wrap;margin-left:auto}
+.stat div{font-size:14px;font-weight:600}.stat .num{font-size:23px;display:block}
+header a{color:var(--ink);font-weight:600;font-size:14px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:8px 16px;font-weight:800;background:var(--blu);color:#fff}
+button:hover:not(:disabled){background:var(--blu2)}
+button:disabled,button.s:disabled,button.r:disabled{box-shadow:none;background:#e6e9f2;color:#5d6883;cursor:not-allowed}
+button.s{background:var(--gia2);color:var(--ink)}button.s:hover:not(:disabled){background:var(--gia)}
+button.r{background:#fff;color:#b52a14;box-shadow:inset 0 0 0 2px #f0b9ae}button.r:hover:not(:disabled){background:#fdece8}
+button.q{width:44px;padding:0;font-size:20px}
+:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+#scena{position:relative;background:#bfe8f8}
+#scena canvas{display:block;width:100%;height:clamp(230px,36vw,340px)}
+#hud{position:absolute;left:max(16px,calc(50% - 564px));top:14px;background:#fff;border-radius:12px;padding:8px 14px;font-weight:600;max-width:calc(100% - 32px)}
+#hud .num{font-size:22px;display:block}
+#salta{position:absolute;right:16px;top:14px}
+#ob{background:var(--blu);color:#fff}#ob .w{padding-block:9px;font-weight:600}
+nav{border-bottom:2px solid var(--lin);position:sticky;top:0;background:#fff;z-index:3}
+nav .w{display:flex;overflow-x:auto;gap:2px;scrollbar-width:none}
+nav button{background:none;color:var(--mut);border-radius:0;flex:none;padding:12px 13px;border-bottom:4px solid transparent}
+nav button:hover:not(:disabled){background:var(--gia2);color:var(--ink)}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--cor)}
+main{padding-block:24px 40px}
+section{margin-bottom:34px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px 36px}
+.meteo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-weight:600;font-size:14px}
+.meteo div{padding:8px 0;border-radius:10px;background:#e4f3fb}.meteo .we{background:var(--gia2)}
+.meteo svg{display:block;width:34px;max-width:90%;margin:2px auto}
+.riga{display:grid;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--lin)}
+.riga b{font-weight:800}.riga small,.nota{color:var(--mut);font-size:14px}
+.sc{grid-template-columns:minmax(0,1.5fr) auto minmax(0,1fr) auto}
+.pr{grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) 72px}
+.inv{grid-template-columns:minmax(0,1fr) auto}
+.qt{display:flex;gap:4px;align-items:center}.qt input{width:78px;text-align:center}
+input[type=number],input[type=text],select{min-height:44px;border:2px solid var(--lin);border-radius:10px;background:#fff;padding:6px 10px;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--cor);height:32px;margin:0}
+label{font-weight:600}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;margin-bottom:8px}.sl input{grid-column:1/-1}
+.ric{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:center}
+.card{border-radius:16px;background:#f1f5fc;padding:18px}
+.card.gia{background:var(--gia2)}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.pub{display:flex;flex-wrap:wrap;gap:8px}.pub button[aria-pressed=true]{background:var(--blu);color:#fff}
+/* cascata dal fatturato all'utile */
+.ce{display:grid;gap:2px}
+.ce>div{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 104px;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.ce .t{font-weight:800;border-top:1px solid var(--lin);padding-top:8px}
+.ce .f{font-size:19px;font-weight:800;border-top:3px solid var(--ink);padding-top:9px}
+.ce span:last-child{text-align:right}.ce i{display:block;height:14px;position:relative;background:#eef1f8;border-radius:4px}
+.ce i::before{content:'';position:absolute;inset:0 auto 0 var(--l);width:var(--p);background:var(--c);border-radius:4px;min-width:2px}
+.due{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.due>:nth-child(even){text-align:right;font-weight:600}
+.due .t{font-weight:800;border-top:2px solid var(--ink);padding-top:6px}
+.bar{height:12px;border-radius:6px;background:#dfe5f1;overflow:hidden}.bar i{display:block;height:100%;background:var(--ver)}
+#graf{width:100%;height:210px;display:block}#graf text{font:600 13px Figtree,sans-serif;fill:var(--mut)}
+#tip{min-height:24px;font-weight:600}
+ol.gui{margin:6px 0 0;padding-left:22px}ol.gui li{margin-bottom:4px}
+ul.ob{list-style:none;margin:0;padding:0}ul.ob li{padding:7px 0 7px 30px;position:relative;border-top:1px solid var(--lin)}
+ul.ob li::before{content:'';position:absolute;left:2px;top:11px;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px #9aa6c2}
+ul.ob li.ok{font-weight:600}ul.ob li.ok::before{background:var(--ver);box-shadow:none}
+dl{margin:0;columns:2 330px;column-gap:36px}dl div{break-inside:avoid;padding:10px 0;border-top:1px solid var(--lin)}dt{font-weight:800;font-size:17px}dd{margin:2px 0 0}dd em{display:block;font-style:normal;color:var(--blu2);font-weight:600}
+#giu{position:fixed;inset:auto 0 0;background:var(--blu);color:#fff;z-index:4;padding-bottom:env(safe-area-inset-bottom,0)}
+#giu .w{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:11px;font-weight:600;line-height:1.3;font-size:15px}
+#giu button{background:var(--gia);color:var(--ink);font:400 20px 'Lilita One',Figtree,sans-serif;padding:10px 24px;flex:none}#giu button:hover:not(:disabled){background:#ffe566}
+#giu button:disabled{background:#4c639a;color:#dfe6f7}
+dialog{border:0;border-radius:20px;padding:0;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:#fff}
+dialog::backdrop{background:#0b1c45b8}
+dialog .top{background:var(--gia);padding:20px 22px 16px}dialog .top .num{font-size:38px}dialog .cor{padding:18px 22px 22px}
+dialog h2{margin:0}dialog .opz{display:grid;gap:8px;margin-top:16px}dialog .opz button{text-align:left;padding:12px 16px}
+.cons{background:#e4f3fb;border-radius:12px;padding:12px 14px;margin:14px 0}.cons p:last-child{margin:0}
+#toast{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:9;width:max-content;max-width:calc(100vw - 32px);opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+.male{color:#b52a14;font-weight:600}.bene{color:var(--ver);font-weight:600}
+@media(max-width:620px){h1{font-size:25px}.stat{margin:0;gap:4px 20px}.stat .num{font-size:20px}.sc{grid-template-columns:minmax(0,1fr) auto}.pr{grid-template-columns:minmax(0,1fr) auto}.pr input[type=range]{grid-column:1/-1;order:3}.ric{grid-template-columns:76px minmax(0,1fr);gap:12px}.ce>div{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) 92px;font-size:14px}#hud{font-size:14px;padding:6px 11px}#hud .num{font-size:19px}main{padding-top:18px}.inv{grid-template-columns:minmax(0,1fr)}#giu button{font-size:18px;padding:10px 16px}#giu .w{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div><h1 id="nome">Limonata S.r.l.</h1><small><span id="data"></span> <a href="index.html" id="torna">Tutti i giochi</a></small></div>
+  <div class="stat"><div>Cassa<span class="num" id="sCassa"></span></div><div>Patrimonio netto<span class="num" id="sPatr"></span></div><div>Reputazione<span class="num" id="sRep"></span></div></div>
+</div></header>
+<div id="scena"><canvas id="cv" role="img" aria-label="La tua attività con i clienti che passano"></canvas><div id="hud" aria-live="off"></div><button id="salta" class="s" hidden>Salta</button></div>
+<div id="ob"><div class="w" id="obt"></div></div>
+<nav><div class="w" role="tablist" id="tabs"></div></nav>
+<main class="w" id="pan"></main>
+<div id="giu"><div class="w"><span id="prev"></span><button id="apri">Apri la settimana</button></div></div>
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+<script>
+'use strict';
+/* ===== MOTORE ECONOMICO =====
+   Tutti i numeri che si possono voler ritoccare stanno in queste tabelle.
+   Fisco e contributi: valori 2026 (INPS circ. 14/2026, regime forfettario, IRPEF, IRES, IRAP). */
+const FISCO = { minimale:18808, inpsFisso:4611.64, inpsAliq:.2448, inpsMax:93707, coeff:.40, limForf:85000, limFuori:100000, limPersonale:20000,
+  irpef:[[28000,.23],[50000,.33],[Infinity,.43]], addiz:.02, ires:.24, irap:.039 };
+const PAGA = 260;            // costo azienda settimanale di un part-time 20 ore (circa 13.500 € l'anno)
+const PAGA_NETTA = 640;      // quello che il part-time riceve in tasca al mese, circa
+const GIORNI = ['lunedì','martedì','mercoledì','giovedì','venerdì','sabato','domenica'];
+
+const ING = {
+  limoni:   {n:'Limoni',u:'kg',p:1.60,iva:.04,step:10,sc:[[0,1.45,'negozio'],[50,1,'ingrosso'],[500,.88,'bancale'],[5000,.76,'dal produttore']]},
+  zucchero: {n:'Zucchero',u:'kg',p:1.05,iva:.10,step:5,sc:[[0,1.25,'negozio'],[25,1,'ingrosso'],[250,.9,'bancale'],[2500,.8,'dal produttore']]},
+  ghiaccio: {n:'Ghiaccio',u:'kg',p:.55,iva:.22,step:10,sc:[[0,1.6,'sacchetti'],[50,1,'ingrosso'],[500,.85,'fornitura']]},
+  bicchieri:{n:'Bicchieri e cannucce',u:'pz',p:.11,iva:.22,step:100,sc:[[0,1.35,'negozio'],[1000,1,'ingrosso'],[10000,.82,'bancale']]},
+  te:       {n:'Filtri di tè',u:'pz',p:.08,iva:.22,step:50,sc:[[0,1.3,'negozio'],[500,1,'ingrosso'],[5000,.85,'bancale']]},
+  focacce:  {n:'Focacce farcite',u:'pz',p:1.35,iva:.10,step:10,sc:[[0,1.2,'panificio'],[200,1,'ingrosso'],[2000,.86,'fornitura']]}
+};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const PROD = {
+  limonata:{n:'Limonata',ref:3.0,min:1,max:6,a:T=>clamp((T-4)/18,.1,1.6)},
+  granita: {n:'Granita al limone',ref:3.5,min:1,max:7,a:T=>.65*clamp((T-14)/13,0,1.6),serve:'granitore'},
+  te:      {n:'Tè caldo al limone',ref:2.2,min:.8,max:5,a:T=>.7*clamp((22-T)/14,0,1.2),serve:'bollitore'},
+  focaccia:{n:'Focaccia farcita',ref:4.5,min:2,max:9,a:T=>.5,serve:'piastra'}
+};
+const SPOT = {
+  parco:    {n:'Parco giochi',foot:[1000,2000],rain:.2,fee:60,x:'Costa poco. Nel weekend è pieno, con la pioggia è vuoto.'},
+  mercato:  {n:'Mercato rionale',foot:[1500,1500],rain:.6,fee:110,x:'Passaggio costante tutta la settimana.'},
+  uffici:   {n:'Uffici e università',foot:[2100,450],rain:.75,fee:140,x:'Ottimo nei giorni feriali, deserto nel weekend.'},
+  lungomare:{n:'Lungomare',foot:[2900,4600],rain:.12,fee:230,est:.12,x:'D’estate è il posto migliore, d’inverno non c’è nessuno.'},
+  stadio:   {n:'Stadio ed eventi',foot:[60,7200],rain:.6,fee:290,var:.55,x:'Si lavora solo nel weekend: può andare benissimo o malissimo.'}
+};
+const TIPI = {
+  banco:   {n:'Banchetto',mobile:1,mult:1,conv:.05,max:2,aff:0,ute:8,anni:5,peso:1},
+  chiosco: {n:'Chiosco in piazza',cost:14500,foot:[3000,4100],rain:.5,conv:.045,max:6,aff:250,ute:85,anni:8,peso:2,lim:3,x:'Struttura in legno di 9 m² con concessione di suolo pubblico.'},
+  ape:     {n:'Ape attrezzata',cost:28000,mobile:1,mult:1.25,conv:.062,max:4,aff:0,ute:90,anni:5,peso:2,lim:3,x:'Va dove ci sono i clienti. Carburante, bollo e assicurazione compresi nella gestione.'},
+  locale:  {n:'Bar in centro',cost:145000,foot:[4600,5200],rain:.92,conv:.052,max:12,aff:1150,ute:430,anni:10,peso:4,lim:4,x:'Ristrutturazione, arredi e attrezzature. Lavora anche d’inverno.'},
+  fabbrica:{n:'Stabilimento di bibite',cost:620000,max:24,min:8,aff:1100,ute:1300,anni:12,peso:0,lim:1,srl:1,x:'Linea di imbottigliamento in vetro in un capannone in affitto. Vendi bottiglie ai supermercati.'}
+};
+const TERRA = {n:'Limoneto in Sicilia, 1 ettaro',cost:55000,cura:173,resa:22000,lim:5,x:'Circa 400 piante e 22 tonnellate l’anno. I limoni in più li vendi all’ingrosso.'};
+const UP = {
+  bollitore:  {n:'Bollitore e thermos',cost:290,x:'Sblocca il tè caldo al limone, che salva l’inverno.'},
+  congelatore:{n:'Congelatore a pozzetto',cost:650,x:'Il ghiaccio avanzato non si scioglie più a fine settimana.'},
+  piastra:    {n:'Piastra e vetrinetta',cost:950,x:'Sblocca le focacce farcite: si vendono in ogni stagione.'},
+  spremi:     {n:'Spremiagrumi professionale',cost:1450,x:'20% di limoni in meno per bicchiere e servizio più veloce del 20%.'},
+  granitore:  {n:'Granitore a due vasche',cost:1800,x:'Sblocca la granita, fortissima con il caldo.'},
+  gestionale: {n:'Gestionale di magazzino',cost:600,x:'Ordina da solo quello che serve all’inizio di ogni settimana.'},
+  logo:       {n:'Logo e grafica professionale',cost:1300,x:'8% di clienti in più, per sempre.'}
+};
+const PUBBL = [[0,'Nessuna'],[50,'Volantini'],[200,'Annunci social'],[800,'Radio locale'],[3000,'Campagna in città']];
+const RIV = {
+  figli:{n:'Limoncella & Figli',d:'Azienda di famiglia, 3 locali storici.',val:140000,ebitda:28000,rel:50,col:'#2f8f4e',forza:.03},
+  zio:  {n:'Zio Fresco',d:'Catena low cost, 22 chioschi e prezzi bassissimi.',val:1250000,ebitda:225000,rel:30,col:'#e2542c',forza:.07},
+  agru: {n:'Casa Agrumé',d:'Catena elegante, 14 locali nelle vie dello shopping.',val:2900000,ebitda:480000,rel:20,col:'#7a3fa0',forza:.05}
+};
+
+const inizio = new Date(2027,3,5);
+const dataDi = (t,g=0)=>new Date(2027,3,5+7*t+g);
+const doy = d=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,1))/864e5);
+const estate = d=>.5-.5*Math.cos(2*Math.PI*(doy(d)-20)/365);
+const R=Math.random, rnd=(a,b)=>a+R()*(b-a), scegli=a=>a[Math.floor(R()*a.length)];
+
+function nuovaPartita(nome){
+  const s={v:1,nome:nome||'Limonata',t:0,cash:3000,rep:35,reg:'forf',anni:0,stock:{},mk:{},
+    ric:{lim:80,zuc:40,ice:60},pz:{},on:{limonata:1,granita:1,te:1,focaccia:1},up:{},
+    siti:[{id:1,k:'banco',spot:'parco',add:0}],owner:1,nid:2,terra:0,beni:[{sito:1,n:'Banchetto e registratore di cassa',costo:1630,vn:1630,anni:5}],
+    prestiti:[],crediti:[],deb:{iva:0,inps:0,annoc:0,tasse:0},y:nuovoAnno(),perdite:0,pub:0,eff:[],
+    riv:{},deal:{},storico:[],pend:{straord:0,mkt:0,altri:0},quota:1,crisi:0,ob:{},evento:null,visti:{},pb:.95,brand:.35,avvisi:[]};
+  for(const k in ING){s.stock[k]={q:0,v:0};s.mk[k]=1}
+  for(const k in PROD)s.pz[k]=PROD[k].ref;
+  for(const k in RIV)s.riv[k]={rel:RIV[k].rel,val:RIV[k].val,own:0,pranzo:-9};
+  // la prima settimana non è mai rovinata dalla pioggia
+  do meteoNuovo(s);while(s.meteo.concat(s.prev).filter(d=>d.w=='pioggia').length>2);
+  return s;
+}
+function nuovoAnno(){return {w:0,ric:0,costi:0,inps:0,imp:0,pers:0}}
+
+/* ---------- meteo ---------- */
+function meteoNuovo(s){
+  s.meteo=[];let w=null;
+  const dt=s.eff.filter(e=>e.k=='temp').reduce((a,e)=>a+e.m,0), base=rnd(-2.5,2.5);
+  for(let g=0;g<7;g++){
+    const d=dataDi(s.t,g),e=estate(d),pp=.32-.22*e;
+    if(!w||R()<.6){const r=R();w=r<pp?'pioggia':r<pp+.25?'nuvole':'sole'}
+    s.meteo.push({w,T:Math.round(11+20*e+base+dt+rnd(-1.5,1.5)+(w=='pioggia'?-3:w=='sole'?1:0)),we:g>4});
+  }
+  // le previsioni sono giuste circa 5 volte su 6
+  s.prev=s.meteo.map(m=>({w:R()<.84?m.w:scegli(['sole','nuvole','pioggia']),T:m.T+Math.round(rnd(-1.4,1.4)),we:m.we}));
+}
+
+/* ---------- ricetta, prezzo, domanda ---------- */
+function gusto(ric,T){
+  const a=Math.max(0,1-Math.pow(Math.abs(ric.lim-130)/110,1.4));
+  const rap=ric.zuc/ric.lim, z=Math.max(0,1-Math.pow(Math.abs(rap-.29)/.28,1.4));
+  const gi=clamp(45+(T-12)*6,30,170), i=Math.max(0,1-Math.pow(Math.abs(ric.ice-gi)/140,1.4));
+  return {q:.4*a+.35*z+.25*i,a,z,i,rap,gi};
+}
+const qual=(s,p,T)=>p=='limonata'?gusto(s.ric,T).q:.82;
+function appeal(s,p,T){ // quanto il prezzo convince i clienti
+  const P=PROD[p],q=qual(s,p,T),wtp=P.ref*(.8+.35*q)*(1+(s.rep-50)/500), pr=s.pz[p];
+  const cart=s.deal.cartello>s.t?1.12:1;
+  return Math.pow(P.ref/pr,.35)/(1+Math.exp((pr-wtp*1.2*cart)/(P.ref*.16)))*(.55+.5*q);
+}
+const attivo=(s,p)=>s.on[p]&&(!PROD[p].serve||s.up[PROD[p].serve]);
+const unita=(s,x)=>x.add+(s.owner==x.id?2:0);
+const negozi=s=>s.siti.filter(x=>x.k!='fabbrica');
+const fabbrica=s=>s.siti.find(x=>x.k=='fabbrica');
+const pesoTot=s=>negozi(s).reduce((a,x)=>a+TIPI[x.k].peso,0)||1;
+function multClienti(s){
+  let m=1+.38*(1-Math.exp(-PUBBL[s.pub][0]/(170*pesoTot(s))));
+  if(s.up.logo)m*=1.08;
+  for(const e of s.eff)if(e.k=='foot')m*=e.m;
+  for(const k in s.riv)if(!s.riv[k].own)m*=1-RIV[k].forza*(1.3-s.riv[k].rel/100);
+  return m;
+}
+function vuole(s,x,d,g,caso){
+  const k=TIPI[x.k],sp=k.mobile?SPOT[x.spot]:k;
+  let f=(d.we?sp.foot[1]:sp.foot[0])*(k.mult||1);
+  f*=d.w=='pioggia'?sp.rain:d.w=='nuvole'?.88:1;
+  if(sp.est)f*=sp.est+(1-sp.est)*estate(dataDi(s.t,g));
+  const a={};let tot=0;
+  for(const p in PROD)if(attivo(s,p)){a[p]=PROD[p].a(d.T)*appeal(s,p,d.T);tot+=a[p]}
+  if(caso)f*=rnd(.86,1.14)*(sp.var?rnd(1-sp.var,1+sp.var):1);
+  const n=tot>0?f*k.conv*.86*Math.pow(tot,.8)*(.6+s.rep/125)*multClienti(s):0;
+  return {n,a,tot,cap:unita(s,x)*42*(s.up.spremi?1.2:1),foot:f};
+}
+function consumo(s,p){
+  const l=s.up.spremi?.8:1;
+  if(p=='limonata')return {limoni:s.ric.lim*l/1000,zucchero:s.ric.zuc/1000,ghiaccio:s.ric.ice/1000,bicchieri:1};
+  if(p=='granita')return {limoni:.1*l,zucchero:.05,ghiaccio:.2,bicchieri:1};
+  if(p=='te')return {limoni:.02*l,zucchero:.01,te:1,bicchieri:1};
+  return {focacce:1};
+}
+function costoUnit(s,p){let c=0;const u=consumo(s,p);for(const i in u)c+=u[i]*ING[i].p*s.mk[i]*(s.deal.acquisti>s.t?.88:1);return c}
+
+function prezzoIng(s,i,q){const I=ING[i];let f=I.sc[0];for(const z of I.sc)if(q>=z[0])f=z;
+  return {pu:I.p*s.mk[i]*f[1]*(s.deal.acquisti>s.t?.88:1),f:f[2],prox:I.sc[I.sc.indexOf(f)+1]}}
+
+/* stima usando le previsioni: serve per l'ordine consigliato */
+function stima(s){
+  const need={},pezzi={};for(const i in ING)need[i]=0;for(const p in PROD)pezzi[p]=0;
+  let ord=0,vogliono=0;
+  for(const x of negozi(s))s.prev.forEach((d,g)=>{
+    const v=vuole(s,x,d,g),n=Math.min(v.n,v.cap);ord+=n;vogliono+=v.n;
+    for(const p in v.a){const k=n*v.a[p]/v.tot;pezzi[p]+=k;const u=consumo(s,p);for(const i in u)need[i]+=u[i]*k}});
+  if(s.deal.fornitura>s.t){const u=consumo(s,'limonata');for(const i in u)need[i]+=u[i]*400}
+  const manca={};
+  for(const i in ING){need[i]*=1.08;const m=need[i]-s.stock[i].q,st=ING[i].step/(['limoni','ghiaccio','zucchero','focacce'].includes(i)?2:1);manca[i]=m>0?Math.ceil(Math.ceil(m/st)*st):0}
+  return {need,manca,pezzi,ord,vogliono};
+}
+
+/* ---------- soldi ---------- */
+const conIva=s=>s.reg!='forf';
+function paga(s,lordo,aliq){ // paga e restituisce il costo al netto dell'IVA recuperabile
+  s.cash-=lordo;if(!conIva(s)||!aliq)return lordo;const n=lordo/(1+aliq);s.deb.iva-=lordo-n;return n}
+function compra(s,i,q,forza){
+  q=Math.max(0,Math.round(q));const {pu}=prezzoIng(s,i,q),tot=pu*q;
+  if(!q)return 'Scegli una quantità.';
+  if(!forza&&s.cash-tot<-fido(s))return 'Non hai abbastanza soldi in cassa.';
+  s.stock[i].v+=paga(s,tot,ING[i].iva);s.stock[i].q+=q;return null;
+}
+function usa(s,i,q){const k=s.stock[i];q=Math.min(q,k.q);if(q<=0)return 0;const v=k.v*q/k.q;k.q-=q;k.v-=v;if(k.q<1e-6){k.q=0;k.v=0}return v}
+const ultimi=(s,n,f)=>s.storico.slice(-n).reduce((a,w)=>a+f(w),0);
+const ric12=s=>ultimi(s,52,w=>w.ric);
+const fido=s=>1000+Math.min(40000,.04*ric12(s));
+const debBanca=s=>s.prestiti.reduce((a,p)=>a+p.res,0);
+const debStato=s=>s.deb.iva+s.deb.inps+s.deb.annoc+s.deb.tasse;
+const immob=s=>s.beni.reduce((a,b)=>a+b.vn,0);
+const magazz=s=>Object.values(s.stock).reduce((a,k)=>a+k.v,0);
+const crediti=s=>s.crediti.reduce((a,c)=>a+c.v,0);
+const patrimonio=s=>s.cash+crediti(s)+magazz(s)+immob(s)-debBanca(s)-debStato(s);
+function maxPrestito(s){const e=s.storico.length>7?ultimi(s,52,w=>w.ebitda)*52/Math.min(52,Math.max(40,s.storico.length)):0;
+  return Math.max(0,Math.round((10000+.9*Math.max(0,patrimonio(s))+2*Math.max(0,e)-debBanca(s))/500)*500)}
+const TASSO=.065;
+function prestito(s,v){if(v<=0||v>maxPrestito(s))return 'La banca non ti concede questa cifra.';s.cash+=v;s.prestiti.push({res:v,q:v/260,tot:v});return null}
+function rimborsa(s){const d=debBanca(s);if(s.cash<d)return 'In cassa non hai abbastanza.';s.cash-=d;s.prestiti=[];return null}
+const rata=s=>s.prestiti.reduce((a,p)=>a+Math.min(p.q,p.res)+p.res*TASSO/52,0);
+
+function cespite(s,n,costo,anni,iva,extra){const net=paga(s,costo,iva);const b={n,costo:net,vn:net,anni,...extra};s.beni.push(b);return b}
+function apri(s,k){
+  if(k=='terra'){if(s.cash<TERRA.cost)return 'Ti mancano soldi in cassa.';if(s.terra>=TERRA.lim)return 'Non ci sono altri terreni in vendita.';
+    cespite(s,TERRA.n,TERRA.cost,0,0,{terra:1});s.terra++;return null}
+  const T=TIPI[k];if(s.cash<T.cost)return 'Ti mancano soldi in cassa.';
+  if(T.srl&&s.reg!='srl')return 'Serve una S.r.l.';
+  if(s.siti.filter(x=>x.k==k).length>=T.lim)return 'Hai raggiunto il massimo.';
+  const id=s.nid++;s.siti.push({id,k,spot:T.mobile?'mercato':null,add:k=='fabbrica'?T.min:0});
+  cespite(s,T.n,T.cost,T.anni,.22,{sito:id});
+  // il titolare va nella sede più importante se nessuno ci lavora
+  if(k!='fabbrica')s.owner=id;
+  return null;
+}
+function vendiBene(s,b){
+  const x=s.siti.find(y=>y.id==b.sito);if(x&&s.siti.length==1)return 'È la tua unica sede.';
+  const v=b.vn*(b.terra?.95:.6);s.cash+=v;s.pend.straord+=b.vn-v;s.beni.splice(s.beni.indexOf(b),1);
+  if(b.terra)s.terra--;
+  if(x){s.cash-=x.add*PAGA*2;s.pend.straord+=x.add*PAGA*2;s.siti.splice(s.siti.indexOf(x),1);if(s.owner==x.id)s.owner=s.siti[0].id}
+  return null}
+function potenzia(s,k){if(s.cash<UP[k].cost)return 'Ti mancano soldi in cassa.';cespite(s,UP[k].n,UP[k].cost,5,.22);s.up[k]=1;return null}
+function licenzia(s,x){if(x.add<1)return;x.add--;s.cash-=PAGA*2;s.pend.straord+=PAGA*2}
+
+/* ---------- fisco ---------- */
+function irpef(x){let t=0,da=0;for(const [a,q] of FISCO.irpef){if(x>da)t+=(Math.min(x,a)-da)*q;da=a}return t}
+function calcolaFisco(s){
+  const y=s.y,f=Math.min(1,y.w/52),F=FISCO;let inps,imp;
+  const oltre=b=>Math.max(0,Math.min(b,F.inpsMax)-F.minimale*f)*F.inpsAliq;
+  if(s.reg=='forf'){const b=y.ric*F.coeff;inps=.65*(F.inpsFisso*f+oltre(b));imp=Math.max(0,b-inps)*(s.anni<5?.05:.15)}
+  else{const b=y.ric-y.costi;
+    if(s.reg=='ord'){inps=F.inpsFisso*f+oltre(b);const i=Math.max(0,b-inps);imp=irpef(i)+i*F.addiz}
+    else{inps=F.inpsFisso*f;const u=Math.min(s.perdite,Math.max(0,b)*.8);imp=Math.max(0,b-u)*F.ires+Math.max(0,b)*F.irap}}
+  return {inps,imp};
+}
+function chiudiAnno(s,vero){
+  if(s.reg=='srl'){const b=s.y.ric-s.y.costi;if(b<0)s.perdite-=b;else s.perdite-=Math.min(s.perdite,b*.8)}
+  s.deb.tasse+=s.deb.annoc;s.deb.annoc=0;
+  if(vero){s.anni++;
+    if(s.reg=='forf'&&(s.y.ric>FISCO.limForf||s.y.pers>FISCO.limPersonale)){s.reg='ord';
+      s.avvisi.push(['Esci dal regime forfettario','L’anno scorso hai superato '+(s.y.ric>FISCO.limForf?'85.000 € di fatturato':'20.000 € di spese per il personale')+'. Da oggi sei in regime ordinario: devi versare l’IVA sulle vendite e paghi l’IRPEF sull’utile vero. Valuta se aprire una S.r.l. (sezione Banca e fisco).'])}}
+  s.y=nuovoAnno();
+}
+const COSTO_SRL=2600;
+function apriSrl(s){if(s.cash<COSTO_SRL)return 'Servono '+COSTO_SRL+' € per notaio e registro imprese.';s.cash-=COSTO_SRL;s.pend.straord+=COSTO_SRL;
+  chiudiAnno(s,false);s.reg='srl';return null}
+
+/* ---------- rivali ---------- */
+const DEAL = {
+  acquisti: {n:'Alleanza per gli acquisti',x:'Comprate insieme le materie prime: 12% di sconto per 26 settimane. Quota di 200 €.',costo:200,rel:42,dur:26},
+  comkt:    {n:'Alleanza per la pubblicità',x:'Dividete una campagna in città: 16% di clienti in più per 8 settimane.',costo:1500,rel:35,dur:8},
+  fornitura:{n:'Accordo di fornitura',x:'Ti comprano 400 limonate a settimana a 1,60 € per 26 settimane. Se non consegni paghi una penale.',costo:0,rel:55,dur:26},
+  jv:       {n:'Aprite un locale insieme',x:'Joint venture: metti 75.000 € e prendi metà degli utili del nuovo locale. Serve una S.r.l.',costo:75000,rel:68,dur:0},
+  guerra:   {n:'Guerra dei prezzi',x:'Promozioni aggressive per 8 settimane, 250 € a settimana: rubi clienti e il rivale vale meno. Ma diventate nemici.',costo:0,rel:0,dur:8},
+  cartello: {n:'Accordo segreto sui prezzi',x:'Decidete insieme di alzare tutti i prezzi. È illegale: si chiama cartello.',costo:0,rel:30,dur:26}
+};
+const probDeal=(s,r,d)=>d=='guerra'?1:clamp((s.riv[r].rel-DEAL[d].rel)/40+.6,.03,.97);
+function accordo(s,r,d){
+  const D=DEAL[d],V=s.riv[r];
+  if(s.cash<D.costo)return [0,'Non hai abbastanza soldi in cassa.'];
+  if(d=='jv'&&s.reg!='srl')return [0,'Per una joint venture serve una S.r.l.'];
+  if(d!='jv'&&s.deal[d]>s.t)return [0,'Hai già un accordo di questo tipo in corso.'];
+  if(R()>probDeal(s,r,d)){V.rel=clamp(V.rel-5,0,100);return [0,RIV[r].n+' ha detto di no. Prima conviene migliorare il rapporto.']}
+  s.cash-=D.costo;
+  if(d=='jv'){s.beni.push({n:'Joint venture con '+RIV[r].n,costo:D.costo,vn:D.costo,anni:0,jv:1});V.rel=clamp(V.rel+8,0,100);return [1,'Affare fatto. Ogni settimana riceverai metà degli utili del locale.']}
+  s.deal[d]=s.t+D.dur;s.deal[d+'R']=r;
+  if(d=='acquisti'){s.pend.straord+=200;V.rel+=4}
+  if(d=='comkt'){s.pend.mkt+=D.costo;s.eff.push({k:'foot',m:1.16,fino:s.t+8});V.rel+=6}
+  if(d=='fornitura')V.rel+=3;
+  if(d=='guerra'){V.rel=V.rel-35;V.val*=.85;s.eff.push({k:'foot',m:1.2,fino:s.t+8});for(const k in s.riv)if(k!=r)s.riv[k].rel=clamp(s.riv[k].rel-5,0,100)}
+  V.rel=clamp(V.rel,0,100);
+  return [1,d=='guerra'?'Guerra dichiarata a '+RIV[r].n+'.':d=='cartello'?'Vi siete stretti la mano di nascosto. I clienti accettano prezzi più alti, ma l’Antitrust potrebbe scoprirvi in ogni momento.':RIV[r].n+' ha accettato.'];
+}
+function pranzo(s,r){const V=s.riv[r];if(s.t-V.pranzo<2)return 'Vi siete visti da poco. Riprova tra una settimana o due.';if(s.cash<70)return 'Non hai 70 €.';s.cash-=70;s.pend.straord+=70;V.pranzo=s.t;V.rel=clamp(V.rel+Math.round(rnd(4,10)),0,100);return null}
+const prezzoRiv=(s,r)=>Math.round(s.riv[r].val*(1.12-s.riv[r].rel/500)/1000)*1000;
+function acquisisci(s,r){const p=prezzoRiv(s,r);if(s.reg!='srl')return 'Per comprare una società serve una S.r.l.';if(s.cash<p)return 'In cassa non hai abbastanza.';
+  s.cash-=p;s.riv[r].own=1;s.beni.push({n:'Quote di '+RIV[r].n,costo:p,vn:p,anni:0,riv:r});return null}
+
+/* ---------- la settimana ---------- */
+function settimana(s){
+  const log=[],W={t:s.t,vend:{},pz:{},mp:0,spr:0,pers:0,aff:0,gest:0,mkt:0,straord:0,amm:0,int:0,part:0,altri:0,bott:0,persi:{coda:0,scorte:0},siti:{},q:0,avv:[]};
+  for(const p in PROD){W.vend[p]=0;W.pz[p]=0}
+  if(s.up.gestionale){const m=stima(s).manca;for(const i in m)if(m[i])compra(s,i,m[i])}
+  let raccolto=0;
+  if(s.terra){raccolto=s.terra*TERRA.resa/52*(1.45-.9*estate(dataDi(s.t)))*(s.eff.some(e=>e.k=='gelo')?.4:1);
+    const c=s.terra*TERRA.cura;s.cash-=c;s.stock.limoni.q+=raccolto;s.stock.limoni.v+=c}
+  const iva=(l,a)=>{if(!conIva(s))return l;const n=l/(1+a);s.deb.iva+=l-n;return n};
+  let qn=0,pTot=0,manc={};
+  s.meteo.forEach((d,g)=>{
+    const G={d,siti:{},inc:0};
+    for(const x of negozi(s)){
+      const v=vuole(s,x,d,g,1);let n=Math.min(v.n,v.cap);const coda=v.n-n;let fatti=0,inc=0;
+      if(v.cap>0)W.persi.coda+=coda;
+      for(const p in v.a){
+        const chiede=Math.round(n*v.a[p]/v.tot+R()*.6),u=consumo(s,p);let k=chiede;
+        for(const i in u)if(s.stock[i].q<u[i]*k){k=Math.floor(s.stock[i].q/u[i]);manc[i]=1}
+        W.persi.scorte+=chiede-k;
+        for(const i in u)W.mp+=usa(s,i,u[i]*k);
+        fatti+=k;const l=k*s.pz[p];inc+=l;W.pz[p]+=k;s.cash+=l;W.vend[p]+=iva(l,.10);
+        if(p=='limonata'){W.q+=gusto(s.ric,d.T).q*k;qn+=k}
+        pTot+=k;
+      }
+      G.siti[x.id]={n:fatti,inc,coda:Math.round(coda),foot:Math.round(v.foot)};G.inc+=inc;
+      const S=W.siti[x.id]=W.siti[x.id]||{n:0,inc:0};S.n+=fatti;S.inc+=inc;
+    }
+    log.push(G);
+  });
+  W.manc=Object.keys(manc);
+  // fornitura ai rivali
+  if(s.deal.fornitura>s.t){const u=consumo(s,'limonata');let k=400;for(const i in u)k=Math.min(k,Math.floor(s.stock[i].q/u[i]));
+    for(const i in u)W.mp+=usa(s,i,u[i]*k);const l=k*1.6;s.cash+=l*(conIva(s)?1.1:1);if(conIva(s))s.deb.iva+=l*.1;W.altri+=l;
+    if(k<400){s.cash-=150;W.straord+=150;s.riv[s.deal.fornituraR].rel=clamp(s.riv[s.deal.fornituraR].rel-8,0,100);W.avv.push('Hai consegnato solo '+k+' limonate su 400: penale di 150 €.')}}
+  // stabilimento
+  const fb=fabbrica(s);
+  if(fb){const st=.62+.95*estate(dataDi(s.t));s.brand=Math.min(1,s.brand+.017);
+    const dom=21000*st*s.brand*(.65+s.rep/200)*Math.pow(.95/s.pb,2.3)*rnd(.92,1.08),cap=fb.add>=TIPI.fabbrica.min?fb.add*2500:0,n=Math.round(Math.min(dom,cap));
+    const kg=n*.1,mio=Math.min(raccolto,kg,s.stock.limoni.q);
+    W.mp+=usa(s,'limoni',mio)+paga(s,(kg-mio)*ING.limoni.p*s.mk.limoni*.76,.04)+paga(s,n*.41,.22);
+    const r=n*s.pb;W.bott=r;W.nb=n;s.deb.iva+=r*.22;s.crediti.push({v:r*1.22,t:s.t+4});if(dom>cap)W.avv.push('Lo stabilimento non riesce a produrre tutto: assumi altri operai.')}
+  // crediti incassati
+  s.crediti=s.crediti.filter(c=>{if(c.t<=s.t){s.cash+=c.v;return false}return true});
+  // sprechi e vendita limoni in eccesso
+  if(raccolto){const tieni=stima(s).need.limoni*1.3,ecc=Math.min(raccolto,s.stock.limoni.q-tieni);if(ecc>20){W.mp+=usa(s,'limoni',ecc);const l=ecc*.72*s.mk.limoni;s.cash+=l;W.altri+=l;W.avv.push('Venduti '+Math.round(ecc)+' kg dei tuoi limoni all’ingrosso.')}}
+  const cala={limoni:.08,ghiaccio:s.up.congelatore?.08:1,focacce:1};
+  for(const i in cala)W.spr+=usa(s,i,s.stock[i].q*cala[i]);
+  // costi fissi
+  for(const x of s.siti){const k=TIPI[x.k];W.pers+=x.add*(x.k=='fabbrica'?PAGA*1.12:PAGA);
+    W.aff+=k.mobile?(unita(s,x)?SPOT[x.spot].fee:0):k.aff;W.gest+=k.ute}
+  const lordo=Object.values(log).reduce((a,g)=>a+g.inc,0);
+  W.comm=lordo*.6*.012; W.gest+=W.comm+(s.reg=='forf'?14:s.reg=='ord'?45:80);
+  W.mkt=PUBBL[s.pub][0]+(s.deal.guerra>s.t?250:0);
+  s.cash-=W.pers+W.aff+W.gest+W.mkt;
+  W.straord+=s.pend.straord;W.mkt+=s.pend.mkt;W.altri+=s.pend.altri;s.pend={straord:0,mkt:0,altri:0};
+  for(const b of s.beni)if(b.anni){const a=Math.min(b.vn,b.costo/(b.anni*52));b.vn-=a;W.amm+=a}
+  // banca
+  for(const p of s.prestiti){const i=p.res*TASSO/52,c=Math.min(p.q,p.res);p.res-=c;s.cash-=i+c;W.int+=i}
+  s.prestiti=s.prestiti.filter(p=>p.res>.5);
+  if(s.cash<0){const i=-s.cash*.11/52;s.cash-=i;W.int+=i}
+  // società controllate e joint venture (dividendi quasi esenti)
+  for(const b of s.beni){if(b.jv)W.part+=300*(.55+.9*estate(dataDi(s.t)))*rnd(.7,1.3);if(b.riv)W.part+=RIV[b.riv].ebitda*.7/52*(.6+.8*estate(dataDi(s.t)))}
+  s.cash+=W.part;
+  // conto economico
+  W.negozi=Object.values(W.vend).reduce((a,b)=>a+b,0);
+  W.ric=W.negozi+W.bott+W.altri;
+  W.ml=W.ric-W.mp-W.spr;
+  W.ebitda=W.ml-W.pers-W.aff-W.gest-W.mkt-W.straord;
+  W.ebit=W.ebitda-W.amm;W.ante=W.ebit-W.int+W.part;
+  s.y.w++;s.y.ric+=W.ric;s.y.pers+=W.pers;s.y.costi+=W.ric-W.ante+W.part;
+  if(s.reg=='forf'&&s.y.ric>FISCO.limFuori){s.reg='ord';s.avvisi.push(['Hai superato 100.000 € in un anno','Esci subito dal regime forfettario. Da ora versi l’IVA sulle vendite e paghi l’IRPEF sull’utile vero, dal 23% al 43%. Con utili alti di solito conviene una S.r.l.: la trovi in Banca e fisco.'])}
+  const f=calcolaFisco(s);W.inps=f.inps-s.y.inps;W.imp=f.imp-s.y.imp;s.y.inps=f.inps;s.y.imp=f.imp;s.deb.inps+=W.inps;s.deb.annoc+=W.imp;
+  W.utile=W.ante-W.inps-W.imp;
+  W.qm=qn?W.q/qn:null;W.ord=pTot;
+  // reputazione
+  if(pTot){const q=W.qm??.75,ps=Math.max(...Object.keys(PROD).filter(p=>attivo(s,p)).map(p=>s.pz[p]/PROD[p].ref)),pe=(W.persi.coda+W.persi.scorte)/(pTot+W.persi.coda+W.persi.scorte);
+    const tgt=clamp(105*q-45*Math.max(0,ps-1.1)+18*Math.max(0,1-ps)-38*pe,0,100);s.rep=clamp(s.rep+(tgt-s.rep)*.09,1,100)}
+  // cartello
+  if(s.deal.cartello>s.t&&R()<.045){const m=Math.round(Math.max(1500,ric12(s)*.1));s.cash-=m;s.pend.straord+=m;s.deal.cartello=0;s.rep=clamp(s.rep-22,1,100);s.avvisi.push(['Multa dell’Antitrust','L’Autorità Garante della Concorrenza ha scoperto l’accordo segreto sui prezzi. Multa: '+m.toLocaleString('it-IT')+' €, cioè fino al 10% del tuo fatturato annuo. I giornali ne parlano e la tua reputazione crolla.'])}
+  // scadenze
+  const dentro=(m,g)=>{for(let k=0;k<7;k++){const d=dataDi(s.t,k);if(d.getMonth()==m-1&&d.getDate()==g)return true}return false};
+  W.versa=[];
+  const v=(k,n)=>{const x=s.deb[k];if(x>1){s.cash-=x;s.deb[k]=0;W.versa.push([n,x])}};
+  if(dentro(5,16)||dentro(8,20)||dentro(11,16)||dentro(2,16))v('inps','Contributi INPS');
+  if(dentro(5,16)||dentro(8,20)||dentro(11,16)||dentro(3,16))v('iva','IVA del trimestre');
+  if(dentro(6,30))v('tasse','Imposte dell’anno scorso');
+  // mercato
+  for(const i in s.mk)s.mk[i]=clamp(s.mk[i]+(1-s.mk[i])*.12+rnd(-.05,.05)*(i=='limoni'?1.8:.6),.7,1.7);
+  for(const e of s.eff)if(e.k=='mk')s.mk[e.i]=Math.max(s.mk[e.i],e.m);
+  for(const k in s.riv){const V=s.riv[k];if(!V.own){V.rel=clamp(V.rel+(RIV[k].rel-V.rel)*.01,0,100);V.val+=(RIV[k].val-V.val)*.01}}
+  W.cash=s.cash;W.patr=patrimonio(s);
+  const an=dataDi(s.t).getFullYear();
+  s.storico.push(W);if(s.storico.length>260)s.storico.shift();
+  if(dataDi(s.t+1).getFullYear()!=an)chiudiAnno(s,true);
+  s.t++;s.eff=s.eff.filter(e=>e.fino>s.t);
+  if(s.cash<-fido(s))s.crisi++;else s.crisi=0;
+  s.finita=s.crisi>=4;
+  meteoNuovo(s);
+  // evento
+  s.evento=null;
+  if(!s.finita&&s.t>2&&R()<.42){const c=EVENTI.filter(e=>(!e.se||e.se(s))&&(s.visti[e.id]??-99)<s.t-(e.ogni||26));if(c.length){s.evento=scegli(c).id;s.visti[s.evento]=s.t}}
+  return {W,log};
+}
+
+/* ---------- eventi ---------- */
+const eu0=x=>Math.round(x).toLocaleString('it-IT')+' €';
+const sp=(s,v)=>{s.cash-=v;s.pend.straord+=v};
+const EVENTI=[
+ {id:'nero',ogni:30,t:'«Mi fai lo sconto senza scontrino?»',x:s=>'Un cliente vuole 40 limonate per una festa e propone 100 € in contanti, senza scontrino.',o:[
+  {l:'Faccio lo scontrino a prezzo pieno',f:s=>{s.rep=Math.min(100,s.rep+2);if(R()<.7){s.cash+=120;s.pend.altri+=120;return 'Brontola, poi paga 120 € con lo scontrino. Tutto in regola.'}return 'Se ne va. Hai perso la vendita, ma non rischi niente.'}},
+  {l:'Accetto i 100 € in nero',f:s=>{if(R()<.45){sp(s,300);s.cash+=100;s.rep=Math.max(1,s.rep-6);return 'Era lì anche la Guardia di Finanza. La multa minima per uno scontrino non emesso è 300 €. Alla quarta violazione in cinque anni chiudono il negozio.'}s.cash+=100;return 'Stavolta è andata, ma è evasione fiscale: quattro violazioni in cinque anni e ti sospendono la licenza.'}}]},
+ {id:'frigo',t:'Si è rotto il frigorifero',x:s=>'Il tecnico dice che si può aggiustare, ma ha già dieci anni.',o:[
+  {l:'Lo riparo: 240 €',f:s=>{sp(s,240);if(R()<.4){sp(s,240);return 'Dopo tre giorni si è rotto di nuovo: altri 240 €.'}return 'Riparato. Per ora regge.'}},
+  {l:'Ne compro uno nuovo: 780 €',f:s=>{cespite(s,'Frigorifero nuovo',780,5,.22);s.eff.push({k:'foot',m:1.03,fino:s.t+30});return 'È un investimento: il costo si divide su 5 anni con l’ammortamento, quindi l’utile di questa settimana quasi non cambia.'}}]},
+ {id:'asl',t:'Controllo dell’ASL',x:s=>'Un’ispettrice controlla l’igiene. Trova il registro HACCP non aggiornato.',o:[
+  {l:'Collaboro e pago un consulente: 180 €',f:s=>{sp(s,180);s.rep=Math.min(100,s.rep+3);return 'In una settimana è tutto a posto. L’ispettrice ti dà anche un paio di consigli utili.'}},
+  {l:'Dico che va bene così',f:s=>{sp(s,1000);s.rep=Math.max(1,s.rep-5);return 'Sanzione di 1.000 €. Con la sicurezza alimentare non si scherza.'}}]},
+ {id:'gelata',ogni:50,t:'Gelata in Sicilia',x:s=>'Il freddo ha rovinato molti limoneti. I prezzi all’ingrosso saliranno del 60% per un mese.'+(s.terra?' Anche il tuo raccolto calerà.':''),o:[
+  {l:'Faccio scorta di 100 kg al prezzo di oggi',f:s=>{const e=compra(s,'limoni',100);s.eff.push({k:'mk',i:'limoni',m:1.6,fino:s.t+4},{k:'gelo',fino:s.t+4});return e||'Hai comprato prima dell’aumento. Ricorda che i limoni perdono circa l’8% a settimana.'}},
+  {l:'Aspetto che passi',f:s=>{s.eff.push({k:'mk',i:'limoni',m:1.6,fino:s.t+4},{k:'gelo',fino:s.t+4});s.mk.limoni=1.6;return 'Per qualche settimana i limoni saranno cari. Puoi alzare un po’ i prezzi o puntare su altri prodotti.'}}]},
+ {id:'caldo',se:s=>[5,6,7].includes(dataDi(s.t).getMonth()),t:'Arriva un’ondata di caldo',x:s=>'Per due settimane si sfioreranno i 38 gradi. Tutti cercheranno qualcosa di fresco.',o:[
+  {l:'Preparo più ghiaccio e più personale',f:s=>{s.eff.push({k:'temp',m:5,fino:s.t+2});meteoNuovo(s);return 'Controlla le previsioni: più fa caldo, più ghiaccio vuole la limonata.'}}]},
+ {id:'festival',t:'Festival di musica in città',x:s=>'Gli organizzatori affittano uno spazio per il weekend a 550 €. Prevedono 6.000 persone.',o:[
+  {l:'Prendo lo spazio',f:s=>{sp(s,550);const r=rnd(250,2100);s.cash+=r;s.pend.altri+=r;return r>900?'Fila infinita! Hai incassato '+eu0(r)+'.':'Ha piovuto e hai incassato solo '+eu0(r)+'. Gli eventi sono un rischio.'}},
+  {l:'Questa volta no',f:s=>'Meglio non rischiare: anche dire di no è una scelta di business.'}]},
+ {id:'influ',t:'Una creator vuole recensirti',x:s=>'Ha 40.000 follower in città. Chiede 250 € per un video.',o:[
+  {l:'Va bene, 250 €',f:s=>{s.cash-=250;s.pend.mkt+=250;if(s.rep>45){s.rep=Math.min(100,s.rep+6);s.eff.push({k:'foot',m:1.2,fino:s.t+3});return 'Il video piace. Per tre settimane avrai circa il 20% di clienti in più.'}s.eff.push({k:'foot',m:1.05,fino:s.t+2});return 'Il video è sincero: «la limonata si può migliorare». Prima sistema la ricetta, poi fai pubblicità.'}},
+  {l:'Le offro solo una limonata',f:s=>{if(R()<.35){s.rep=Math.min(100,s.rep+4);return 'Le è piaciuta e ha pubblicato una storia gratis.'}return 'Ringrazia, beve e se ne va.'}}]},
+ {id:'truffa',ogni:80,t:'Una mail dal fornitore',x:s=>'«Abbiamo cambiato IBAN. Paga subito la fattura di 420 € sul nuovo conto.» Il mittente è fatture@agrumi-forniture-pay.top.',o:[
+  {l:'Pago subito',f:s=>{sp(s,420);return 'Era una truffa: il vero fornitore non ha cambiato niente. Quando cambia un IBAN bisogna sempre telefonare per controllare.'}},
+  {l:'Telefono al fornitore per verificare',f:s=>'Il fornitore non ne sapeva niente. Hai evitato una truffa da 420 €, molto comune anche nelle grandi aziende.'}]},
+ {id:'aumento',se:s=>s.siti.some(x=>x.add>0),t:'Un dipendente chiede un premio',x:s=>'Lavora bene e un altro bar gli ha fatto un’offerta. Chiede 300 € in più, che all’azienda costano circa 420 €.',o:[
+  {l:'Glieli do',f:s=>{sp(s,420);s.rep=Math.min(100,s.rep+4);return 'Resta con te e i clienti lo adorano. Nota la differenza: a lui arrivano 300 €, a te ne costano 420 per tasse e contributi.'}},
+  {l:'Non posso',f:s=>{const x=s.siti.find(x=>x.add>0);if(R()<.55&&!(x.k=='fabbrica')){x.add--;return 'Si è licenziato. Controlla il personale in Sedi e assumi qualcuno se serve.'}return 'Ci è rimasto male, ma per ora resta.'}}]},
+ {id:'matrimonio',se:s=>s.t>5,t:'Un matrimonio da 150 invitati',x:s=>'Gli sposi vogliono un angolo limonata. Pagano 900 €, ma 60 giorni dopo la festa. A te costa 260 € subito.',o:[
+  {l:'Accetto',f:s=>{sp(s,260);s.pend.altri+=900;s.crediti.push({v:900,t:s.t+8});return 'Hai già il ricavo nel conto economico, ma i soldi arriveranno tra 8 settimane. Si chiama credito verso clienti.'}},
+  {l:'Chiedo il 50% di anticipo',f:s=>{if(R()<.65){sp(s,260);s.cash+=450;s.pend.altri+=900;s.crediti.push({v:450,t:s.t+8});return 'Accettano: 450 € subito e 450 € dopo. Così non anticipi soldi tuoi.'}return 'Hanno scelto un altro. Trattare è giusto, ma a volte si perde l’affare.'}}]},
+ {id:'zioguerra',ogni:45,se:s=>!s.riv.zio.own&&s.riv.zio.rel<45&&s.t>10,t:'Zio Fresco taglia i prezzi',x:s=>'La catena low cost vende la limonata a 1,50 € proprio vicino a te.',o:[
+  {l:'Rispondo con le promozioni: 400 €',f:s=>{s.cash-=400;s.pend.mkt+=400;s.riv.zio.rel=Math.max(0,s.riv.zio.rel-8);s.eff.push({k:'foot',m:.96,fino:s.t+4});return 'Hai limitato i danni, ma questo mese guadagnerete meno tutti e due.'}},
+  {l:'Punto sulla qualità',f:s=>{s.eff.push({k:'foot',m:s.rep>55?.96:.82,fino:s.t+5});return s.rep>55?'I tuoi clienti restano: sanno che la tua è più buona.':'Molti clienti scelgono il prezzo basso. Con una reputazione più alta avresti resistito meglio.'}},
+  {l:'Chiamo Zio Fresco e propongo una tregua',f:s=>{if(R()<.5){s.riv.zio.rel=Math.min(100,s.riv.zio.rel+12);return 'Dividerete le zone degli eventi benefici e farete pubblicità insieme. Il rapporto migliora.'}s.eff.push({k:'foot',m:.86,fino:s.t+4});return 'Ti ride in faccia. Per un mese perderai un po’ di clienti.'}}]},
+ {id:'alleanza',ogni:40,se:s=>!s.riv.figli.own&&!(s.deal.acquisti>s.t)&&s.t>6,t:'Limoncella & Figli ti cerca',x:s=>'«I grossisti ci trattano male perché siamo piccoli. Se compriamo insieme, otteniamo il 12% di sconto.»',o:[
+  {l:'Ci alleiamo',f:s=>{s.deal.acquisti=s.t+20;s.deal.acquistiR='figli';s.riv.figli.rel=Math.min(100,s.riv.figli.rel+12);return 'Per 20 settimane paghi meno tutte le materie prime. Si chiama economia di scala: chi compra tanto paga meno.'}},
+  {l:'Preferisco fare da solo',f:s=>{s.riv.figli.rel=Math.max(0,s.riv.figli.rel-6);return 'Ci rimangono un po’ male.'}}]},
+ {id:'segreto',ogni:70,se:s=>!s.riv.agru.own&&s.t>20,t:'Una cena strana con Casa Agrumé',x:s=>'«E se tutti alzassimo i prezzi del 20% nello stesso momento? I clienti non avrebbero scelta.»',o:[
+  {l:'Rifiuto: è un cartello',f:s=>{s.rep=Math.min(100,s.rep+3);return 'Giusto. Mettersi d’accordo sui prezzi è vietato in tutta Europa: l’Antitrust può multare fino al 10% del fatturato.'}},
+  {l:'Ci sto',f:s=>{s.deal.cartello=s.t+26;s.deal.cartelloR='agru';return 'I clienti ora accettano prezzi più alti. Ma ogni settimana l’Antitrust potrebbe scoprirvi.'}}]},
+ {id:'socio',ogni:9999,se:s=>s.reg=='srl'&&s.quota==1&&patrimonio(s)>60000,t:'Un’investitrice bussa alla porta',x:s=>'Offre '+eu0(patrimonio(s)*.5)+' per il 25% della tua S.r.l. Soldi subito e niente rate, ma un quarto dell’azienda sarà suo per sempre.',o:[
+  {l:'Vendo il 25%',f:s=>{s.cash+=patrimonio(s)*.5;s.quota=.75;return 'Hai fatto un aumento di capitale. Il tuo patrimonio ora conta per il 75%, ma puoi crescere molto più in fretta.'}},
+  {l:'Voglio restare l’unico proprietario',f:s=>'Cresci con le tue forze, o con la banca. L’azienda resta tutta tua.'}]},
+ {id:'scuola',t:'La scuola chiede una sponsorizzazione',x:s=>'La squadra di basket cerca uno sponsor per le maglie: 350 €.',o:[
+  {l:'Sponsorizzo la squadra',f:s=>{s.cash-=350;s.pend.mkt+=350;s.rep=Math.min(100,s.rep+5);s.eff.push({k:'foot',m:1.06,fino:s.t+16});return 'Il tuo logo gira per tutti i palazzetti. È un costo di marketing, quindi abbassa anche le tasse se sei in regime ordinario.'}},
+  {l:'Non adesso',f:s=>'Nessun problema, chiederanno a qualcun altro.'}]}
+];
+
+/* ---------- obiettivi ---------- */
+const OBIETTIVI=[
+ ['utile','Chiudi una settimana con un utile netto positivo',s=>s.storico.some(w=>w.utile>0)],
+ ['mille','Supera 1.000 € di fatturato in una settimana',s=>s.storico.some(w=>w.ric>1000)],
+ ['prodotto','Aggiungi un secondo prodotto al menu',s=>s.up.granitore||s.up.piastra||s.up.bollitore],
+ ['chiosco','Apri la tua seconda sede',s=>s.siti.length>1],
+ ['dip','Assumi la prima persona',s=>s.siti.some(x=>x.add>0)],
+ ['ally','Stringi un’alleanza con un rivale',s=>['acquisti','comkt','fornitura'].some(k=>s.deal[k])||s.beni.some(b=>b.jv)],
+ ['cinq','Porta il patrimonio netto a 50.000 €',s=>patrimonio(s)>=5e4],
+ ['srl','Trasforma l’attività in una S.r.l.',s=>s.reg=='srl'],
+ ['terra','Compra un limoneto in Sicilia',s=>s.terra>0],
+ ['bar','Apri un bar in centro',s=>s.siti.some(x=>x.k=='locale')],
+ ['fab','Costruisci lo stabilimento di bibite',s=>!!fabbrica(s)],
+ ['riv','Compra una catena rivale',s=>Object.values(s.riv).some(v=>v.own)],
+ ['mil','Raggiungi 1.000.000 € di patrimonio netto',s=>patrimonio(s)*s.quota>=1e6],
+ ['tutti','Compra tutte e tre le catene rivali',s=>Object.values(s.riv).every(v=>v.own)]
+];
+/* ===== SCENA DISEGNATA ===== */
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+const fermo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const SC={gente:[],monete:[],bg:null,key:'',w:0,h:0,flusso:1.2,compra:.25,w0:'sole',t0:0,acc:0,bott:0};
+const RR=(c,x,y,w,h,r,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()};
+const CI=(c,x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+const PO=(c,f,...p)=>{c.fillStyle=f;c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();c.fill()};
+let seme=1;const rs=()=>{seme=(seme*16807)%2147483647;return seme/2147483647};
+function albero(c,x,y,s){CI(c,x,y+2*s,0,'#000');c.fillStyle='#0002';c.beginPath();c.ellipse(x+10*s,y,34*s,6*s,0,0,7);c.fill();RR(c,x-5*s,y-52*s,10*s,54*s,3,'#7a4b2a');
+  CI(c,x-16*s,y-64*s,24*s,'#2e8b45');CI(c,x+17*s,y-62*s,25*s,'#257a3b');CI(c,x,y-84*s,28*s,'#3da455');CI(c,x-9*s,y-90*s,13*s,'#5cbb68')}
+function casa(c,x,y,w,h,col,neg){RR(c,x,y-h,w,h,0,col);PO(c,'#0000001c',x+w*.72,y-h,x+w,y-h,x+w,y,x+w*.72,y);PO(c,'#b9573a',x-5,y-h,x+w+5,y-h,x+w-6,y-h-13,x+6,y-h-13);
+  const n=Math.max(1,Math.floor(w/34)),f=Math.floor((h-46)/42);for(let r=0;r<f;r++)for(let i=0;i<n;i++){const a=x+w/n*(i+.5)-8,b=y-h+14+r*42;RR(c,a,b,16,24,2,'#35557d');RR(c,a-7,b,6,24,1,'#2f7d5b');RR(c,a+17,b,6,24,1,'#2f7d5b');RR(c,a,b,16,9,2,'#6d93bd')}
+  if(neg){RR(c,x+8,y-34,w-16,34,2,'#4a3a35');PO(c,neg,x+4,y-38,x+w-4,y-38,x+w+2,y-26,x-2,y-26)}}
+function nuvola(c,x,y,s,f){CI(c,x,y,20*s,f);CI(c,x+22*s,y-9*s,25*s,f);CI(c,x+48*s,y,19*s,f);RR(c,x-8*s,y,64*s,19*s,9*s,f)}
+function sfondo(luogo,met){
+  const W=SC.w,H=SC.h,d=Math.min(2,devicePixelRatio||1),o=document.createElement('canvas');o.width=W*d;o.height=H*d;const c=o.getContext('2d');c.scale(d,d);seme=7+luogo.length*31;
+  const G=H*.74,k=H/320,g=c.createLinearGradient(0,0,0,G),cie={sole:['#46b5ee','#d3f3ff'],nuvole:['#8fb4c9','#e4edf0'],pioggia:['#60798c','#b4c2ca']}[met];
+  g.addColorStop(0,cie[0]);g.addColorStop(1,cie[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+  if(met=='sole'){CI(c,W*.8,58*k,62*k,'#fff3a455');CI(c,W*.8,58*k,38*k,'#ffdf3d')}
+  for(let i=0;i<(met=='sole'?3:Math.ceil(W/140));i++)nuvola(c,W*rs(),(24+rs()*62)*k,(.7+rs()*.7)*k,met=='pioggia'?'#8697a3':met=='nuvole'?'#f4f7f8':'#ffffffd9');
+  let ter='#d9c9a8',ter2='#c4b18c';
+  if(luogo=='parco'){ter='#7cc262';ter2='#67ae50';c.fillStyle='#a4d9a0';c.beginPath();c.ellipse(W*.25,G+30*k,W*.4,100*k,0,0,7);c.fill();c.fillStyle='#8accb0';c.beginPath();c.ellipse(W*.8,G+36*k,W*.42,86*k,0,0,7);c.fill();c.fillStyle='#8fce7d';c.fillRect(0,G-10*k,W,40);
+    for(let i=0;i<W/125;i++)albero(c,60*k+i*130*k+rs()*40,G+rs()*4,k*(.8+rs()*.45));
+    const a=W*.8,q=G+4;c.strokeStyle='#d8432b';c.lineWidth=5*k;c.beginPath();c.moveTo(a-44*k,q);c.lineTo(a-30*k,q-74*k);c.lineTo(a+34*k,q-74*k);c.lineTo(a+48*k,q);c.stroke();c.lineWidth=1.5;c.strokeStyle='#333';c.beginPath();c.moveTo(a-10*k,q-74*k);c.lineTo(a-18*k,q-22*k);c.moveTo(a+8*k,q-74*k);c.lineTo(a,q-22*k);c.stroke();RR(c,a-22*k,q-23*k,26*k,5*k,2,'#1f4fa8')}
+  if(luogo=='lungomare'){ter='#f3dca0';ter2='#e6c983';c.fillStyle='#1d86b8';c.fillRect(0,G-74*k,W,80*k);c.fillStyle='#35a7cf';c.fillRect(0,G-44*k,W,50*k);c.fillStyle='#7fd0e2';c.fillRect(0,G-14*k,W,18*k);
+    PO(c,'#fff',W*.62,G-78*k,W*.62,G-128*k,W*.62+34*k,G-78*k);PO(c,'#b52a14',W*.62-22*k,G-74*k,W*.62+42*k,G-74*k,W*.62+30*k,G-62*k,W*.62-12*k,G-62*k);
+    for(let i=0;i<W/110;i++){const x=40*k+i*112*k,co=['#e8452c','#1f4fa8','#ffd61f','#1f8a4c'][i%4];RR(c,x-2,G-52*k,4,62*k,1,'#fff');c.fillStyle=co;c.beginPath();c.arc(x,G-48*k,34*k,Math.PI,0);c.fill();c.fillStyle='#fff';c.beginPath();c.ellipse(x,G-48*k,11*k,34*k,0,Math.PI,0);c.fill();RR(c,x+12*k,G+2*k,40*k,6*k,3,co)}}
+  if(luogo=='uffici'||luogo=='fabbrica'){ter='#c9cfd8';ter2='#b4bcc8';for(let i=0;i<W/62;i++){const w=(50+rs()*34)*k,h=(80+rs()*120)*k,x=i*64*k-10,co=['#7d9bbf','#9db6d1','#6883ab','#b7c9dc'][i%4];RR(c,x,G-h,w,h+4,2,co);for(let a=8*k;a<h-10*k;a+=16*k)for(let b=6*k;b<w-8*k;b+=13*k)RR(c,x+b,G-h+a,7*k,9*k,1,rs()<.25?'#ffe98a':'#ffffff88')}}
+  if(luogo=='mercato'){casaFila(c,W,G,k);for(let i=0;i<W/150;i++){const x=20*k+i*155*k,co=['#1f8a4c','#e8452c','#1f4fa8'][i%3];RR(c,x+4,G-66*k,4,68*k,1,'#777');RR(c,x+112*k,G-66*k,4,68*k,1,'#777');for(let j=0;j<8;j++)PO(c,j%2?'#fff':co,x+j*15*k,G-86*k,x+15*k+j*15*k,G-86*k,x+15*k+j*15*k,G-62*k,x+j*15*k,G-62*k);RR(c,x+6*k,G-26*k,108*k,28*k,2,'#a8703c');for(let j=0;j<9;j++)CI(c,x+14*k+j*11.5*k,G-28*k,6.5*k,['#e8452c','#ff9d2e','#7cc242'][Math.floor(j/3)])}}
+  if(luogo=='stadio'){ter='#c9cfd8';ter2='#b4bcc8';const x=W*.7;c.fillStyle='#dfe4ec';c.beginPath();c.ellipse(x,G-52*k,W*.32,78*k,0,Math.PI,0);c.fill();RR(c,x-W*.32,G-54*k,W*.64,58*k,0,'#c6cedb');for(let i=0;i<14;i++){const a=x-W*.32+W*.64/14*i+4;RR(c,a,G-42*k,W*.64/14-8,48*k,[20,20,0,0],'#5e6f8e')}
+    for(const a of [.42,.98]){RR(c,W*a-3,G-190*k,6,194*k,1,'#66738c');RR(c,W*a-24*k,G-206*k,48*k,22*k,3,'#fff7c9')}for(let i=0;i<7;i++)PO(c,i%2?'#1f4fa8':'#e8452c',x-W*.27+i*W*.09,G-150*k,x-W*.27+i*W*.09+24*k,G-142*k,x-W*.27+i*W*.09,G-134*k)}
+  if(luogo=='piazza'||luogo=='centro'){casaFila(c,W,G,k);if(luogo=='piazza'){const x=W*.86;RR(c,x-20*k,G-210*k,40*k,212*k,0,'#d9a066');PO(c,'#0000001c',x+8*k,G-210*k,x+20*k,G-210*k,x+20*k,G,x+8*k,G);RR(c,x-9*k,G-194*k,18*k,30*k,[9*k,9*k,0,0],'#4a3a35');PO(c,'#b9573a',x-26*k,G-210*k,x+26*k,G-210*k,x,G-252*k)}}
+  c.fillStyle=ter;c.fillRect(0,G,W,H-G);c.fillStyle=ter2;c.fillRect(0,G,W,4);
+  c.fillStyle='#00000010';for(let i=0;i<26;i++)c.fillRect(rs()*W,G+14+rs()*(H-G-18),20+rs()*50,2);
+  if(met=='pioggia'){c.fillStyle='#24405a30';c.fillRect(0,0,W,H)}
+  return o}
+function casaFila(c,W,G,k){const co=['#f0b45f','#e98a62','#f6d58b','#d9785a','#f3e2bd'];let x=-10,i=0;while(x<W){const w=(84+rs()*50)*k;casa(c,x,G+2,w,(108+rs()*64)*k,co[i%5],['#1f8a4c','#1f4fa8','#e8452c'][i%3]);x+=w+3;i++}}
+function limoni(c,x,y,k,n){for(let i=0;i<n;i++){const a=x+(i%5)*11*k+(i>4?5*k:0),b=y-(i>4?8*k:0);c.fillStyle='#f2bd00';c.beginPath();c.ellipse(a,b,7*k,5.4*k,-.3,0,7);c.fill();c.fillStyle='#ffe14a';c.beginPath();c.ellipse(a-1*k,b-1.4*k,4.6*k,3*k,-.3,0,7);c.fill()}}
+function tenda(c,x,y,w,h,k,n=9){for(let i=0;i<n;i++){const a=x+w/n*i,f=i%2?'#fff':'#ffd61f';c.fillStyle=f;c.fillRect(a,y,w/n+.5,h);c.beginPath();c.arc(a+w/n/2,y+h,w/n/2,0,Math.PI);c.fill()}c.fillStyle='#0000001a';c.fillRect(x,y,w,4*k)}
+function insegna(c,x,y,w,h,k){RR(c,x,y,w,h,6*k,'#12306e');c.fillStyle='#ffd61f';c.textAlign='center';c.textBaseline='middle';let z=h*.66;c.font=z+"px 'Lilita One',Arial";const t=S?S.nome:'Limonata',m=c.measureText(t).width;if(m>w-14*k){z*=(w-14*k)/m;c.font=z+"px 'Lilita One',Arial"}c.fillText(t,x+w/2,y+h/2+1)}
+function persona(c,x,y,k,p,passo,cup){
+  const a=Math.sin(passo)*6*k;c.fillStyle='#0002';c.beginPath();c.ellipse(x,y,13*k,3.5*k,0,0,7);c.fill();
+  c.lineCap='round';c.lineWidth=6*k;c.strokeStyle=p.pa;c.beginPath();c.moveTo(x-2*k,y-20*k);c.lineTo(x-2*k+a,y-2*k);c.moveTo(x+2*k,y-20*k);c.lineTo(x+2*k-a,y-2*k);c.stroke();
+  RR(c,x-9*k,y-46*k,18*k,28*k,7*k,p.co);RR(c,x+3*k,y-45*k,6*k,25*k,4*k,'#0000001c');
+  c.lineWidth=5*k;c.strokeStyle=p.pe;c.beginPath();c.moveTo(x+7*k*p.d,y-40*k);c.lineTo(x+(cup?15:9)*k*p.d+a*.4,y-(cup?34:26)*k);c.stroke();
+  CI(c,x,y-55*k,9*k,p.pe);c.fillStyle=p.ca;c.beginPath();c.arc(x,y-57*k,9.6*k,Math.PI*.98,Math.PI*2.02);c.fill();if(p.lu)RR(c,x-9.6*k*(p.d>0?1:-.1),y-58*k,5*k,14*k,3*k,p.ca);
+  CI(c,x+4*k*p.d,y-54*k,1.4*k,'#222');
+  if(cup){PO(c,'#ffd61f',x+13*k*p.d-4*k,y-42*k,x+13*k*p.d+5*k,y-42*k,x+13*k*p.d+3.6*k,y-29*k,x+13*k*p.d-2.6*k,y-29*k);c.strokeStyle='#e8452c';c.lineWidth=1.6*k;c.beginPath();c.moveTo(x+13*k*p.d,y-42*k);c.lineTo(x+13*k*p.d+3*k,y-50*k);c.stroke()}
+}
+const TIT={co:'#e8452c',pa:'#12306e',pe:'#e8b88f',ca:'#4b2c1a',d:1};
+function banco(c,x,y,k){ // x = centro, y = terra
+  RR(c,x-78*k,y-118*k,5*k,118*k,1,'#8a5a34');RR(c,x+73*k,y-118*k,5*k,118*k,1,'#8a5a34');persona(c,x-20*k,y-14*k,k*1.1,TIT,0);
+  RR(c,x-86*k,y-46*k,172*k,46*k,4*k,'#b97b45');for(let i=0;i<6;i++)RR(c,x-86*k+i*29*k,y-46*k,2*k,46*k,0,'#9a6434');RR(c,x-92*k,y-52*k,184*k,9*k,3*k,'#d99a5c');
+  RR(c,x+18*k,y-92*k,34*k,40*k,6*k,'#e9f7fdcc');RR(c,x+21*k,y-80*k,28*k,26*k,4*k,'#ffe14a');CI(c,x+29*k,y-72*k,4*k,'#f2bd00');CI(c,x+40*k,y-64*k,4*k,'#f2bd00');RR(c,x+16*k,y-96*k,38*k,6*k,3*k,'#7db6cf');
+  limoni(c,x-74*k,y-57*k,k,8);tenda(c,x-94*k,y-140*k,188*k,24*k,k,11);insegna(c,x-70*k,y-36*k,140*k,26*k,k)}
+function chiosco(c,x,y,k){RR(c,x-92*k,y-130*k,184*k,130*k,4*k,'#2a9d8f');RR(c,x+50*k,y-130*k,42*k,130*k,4*k,'#00000018');RR(c,x-70*k,y-108*k,140*k,56*k,3*k,'#173f55');persona(c,x-10*k,y-24*k,k*1.05,TIT,0);persona(c,x+36*k,y-24*k,k*1.05,{...TIT,ca:'#d9a23c',d:-1},0);
+  RR(c,x-92*k,y-54*k,184*k,54*k,3*k,'#238377');RR(c,x-98*k,y-58*k,196*k,9*k,3*k,'#f3e2bd');limoni(c,x-60*k,y-63*k,k,8);tenda(c,x-100*k,y-136*k,200*k,22*k,k,11);PO(c,'#1d6f65',x-104*k,y-134*k,x+104*k,y-134*k,x+70*k,y-162*k,x-70*k,y-162*k);insegna(c,x-76*k,y-40*k,152*k,28*k,k)}
+function ape(c,x,y,k){c.fillStyle='#0002';c.beginPath();c.ellipse(x,y+2*k,128*k,8*k,0,0,7);c.fill();
+  RR(c,x-104*k,y-112*k,146*k,98*k,6*k,'#ffd61f');RR(c,x-104*k,y-34*k,146*k,20*k,4*k,'#e2b600');RR(c,x-90*k,y-98*k,118*k,46*k,3*k,'#173f55');persona(c,x-46*k,y-30*k,k*.95,TIT,0);RR(c,x-104*k,y-54*k,146*k,24*k,0,'#ffd61f');RR(c,x-96*k,y-57*k,130*k,7*k,2*k,'#fff');limoni(c,x-24*k,y-61*k,k*.9,5);
+  c.fillStyle='#ffd61f';c.beginPath();c.moveTo(x+44*k,y-14*k);c.lineTo(x+44*k,y-88*k);c.quadraticCurveTo(x+84*k,y-94*k,x+94*k,y-52*k);c.quadraticCurveTo(x+116*k,y-44*k,x+114*k,y-14*k);c.fill();PO(c,'#bfe6f5',x+52*k,y-54*k,x+52*k,y-80*k,x+74*k,y-78*k,x+86*k,y-54*k);CI(c,x+107*k,y-34*k,6*k,'#fff');
+  for(const a of [-66,92]){CI(c,x+a*k,y-10*k,14*k,'#222b3f');CI(c,x+a*k,y-10*k,6*k,'#cfd6e2')}tenda(c,x-108*k,y-122*k,154*k,18*k,k,9);insegna(c,x-92*k,y-48*k,122*k,22*k,k)}
+function bar(c,x,y,k){RR(c,x-150*k,y-196*k,300*k,196*k,0,'#f6d58b');RR(c,x+86*k,y-196*k,64*k,196*k,0,'#00000014');for(let i=0;i<4;i++){RR(c,x-128*k+i*72*k,y-184*k,26*k,34*k,2,'#35557d');RR(c,x-138*k+i*72*k,y-184*k,8*k,34*k,1,'#2f7d5b');RR(c,x-100*k+i*72*k,y-184*k,8*k,34*k,1,'#2f7d5b')}
+  RR(c,x-138*k,y-92*k,276*k,92*k,3*k,'#12306e');RR(c,x-128*k,y-84*k,110*k,68*k,2*k,'#fff2c4');RR(c,x+28*k,y-84*k,100*k,68*k,2*k,'#fff2c4');RR(c,x-10*k,y-84*k,30*k,84*k,2*k,'#8a5a34');persona(c,x-96*k,y-18*k,k*.95,TIT,0);persona(c,x+76*k,y-18*k,k*.95,{...TIT,co:'#1f8a4c',ca:'#d9a23c',d:-1},0);RR(c,x-128*k,y-34*k,110*k,18*k,0,'#b97b45');RR(c,x+28*k,y-34*k,100*k,18*k,0,'#b97b45');limoni(c,x-70*k,y-39*k,k,8);
+  tenda(c,x-146*k,y-112*k,292*k,22*k,k,15);insegna(c,x-100*k,y-146*k,200*k,30*k,k)}
+function stab(c,x,y,k){for(let i=0;i<4;i++)PO(c,'#8b99b3',x-190*k+i*95*k,y-120*k,x-95*k+i*95*k,y-120*k,x-95*k+i*95*k,y-156*k);RR(c,x-190*k,y-122*k,380*k,122*k,0,'#c8d1e0');RR(c,x-190*k,y-122*k,380*k,8*k,0,'#6d7c99');RR(c,x+150*k,y-222*k,24*k,102*k,2,'#e98a62');RR(c,x+150*k,y-206*k,24*k,12*k,0,'#fff');RR(c,x-172*k,y-74*k,344*k,74*k,3*k,'#33466b');insegna(c,x-90*k,y-112*k,180*k,30*k,k);RR(c,x-190*k,y-18*k,380*k,12*k,3*k,'#10214a')}
+function bottiglia(c,x,y,k){RR(c,x-6*k,y-26*k,12*k,26*k,3*k,'#ffe14a');RR(c,x-3*k,y-38*k,6*k,14*k,2*k,'#e9f7fd');RR(c,x-3.5*k,y-41*k,7*k,4*k,1,'#e8452c');RR(c,x-6*k,y-18*k,12*k,9*k,0,'#fff')}
+const sitoVista=()=>S.siti.find(x=>x.id==UI.vista)||S.siti[0];
+const luogoDi=x=>x.spot||{chiosco:'piazza',locale:'centro',fabbrica:'fabbrica'}[x.k];
+function nuovaPersona(fila){const d=R()<.5?1:-1,k=SC.h/320;return {x:d>0?-30:SC.w+30,d,v:(38+R()*34)*k,y:SC.h*(.86+R()*.11),co:scegli(['#1f4fa8','#e8452c','#1f8a4c','#7a3fa0','#ff9d2e','#d9e2ee','#e06a9a']),pa:scegli(['#2c3550','#6b5b4b','#3f5f8a','#8a8f9c']),pe:scegli(['#f0c6a0','#d99b6c','#8d5a3b','#f5d3b3']),ca:scegli(['#2b1b12','#5b3a21','#c98f3a','#1a1a1a','#8a8a8a']),lu:R()<.4,ph:R()*6,stop:fila,sta:0,cup:0}}
+function disegna(t){
+  const dt=Math.min(.05,(t-SC.t0)/1000||0);SC.t0=t;const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+  if(S&&r.width&&r.bottom>0){
+    if(SC.w!=r.width||SC.h!=r.height){SC.w=r.width;SC.h=r.height;cv.width=r.width*d;cv.height=r.height*d;SC.key='';SC.gente=[]}
+    const x=sitoVista(),lu=luogoDi(x),key=lu+SC.w0;if(key!=SC.key){SC.bg=sfondo(lu,SC.w0);SC.key=key}
+    const k=SC.h/320,c=cx,bx=SC.w*(SC.w<620?.5:.44),G=SC.h*.8;c.setTransform(d,0,0,d,0,0);c.drawImage(SC.bg,0,0,SC.w,SC.h);
+    ({banco,chiosco,ape,locale:bar,fabbrica:stab})[x.k](c,bx,G,k*(SC.w<420&&x.k=='fabbrica'?.85:1));
+    if(x.k=='fabbrica'){SC.bott=(SC.bott+dt*(UI.gira?70:18))%30;for(let i=0;i<12;i++)bottiglia(c,bx-176*k+(i*30+SC.bott)*k,G-17*k,k)}
+    else{
+      SC.acc+=dt*SC.flusso;if(!SC.gente.length&&!UI.gira)for(let i=0;i<4;i++){const p=nuovaPersona(0);p.x=R()*SC.w;SC.gente.push(p)}
+      while(SC.acc>1){SC.acc--;if(SC.gente.length<34)SC.gente.push(nuovaPersona(R()<SC.compra))}
+      for(const p of SC.gente){const tx=bx+(p.d>0?-1:1)*(18+(p.ph*9))*k;
+        if(p.stop&&!p.cup&&(tx-p.x)*p.d<0&&p.sta<.5){p.sta+=dt;if(p.sta>=.5){p.cup=1;if(UI.gira)SC.monete.push({x:p.x,y:p.y-70*k,v:1})}}
+        else{p.x+=p.d*p.v*dt*(UI.gira?2.4:1);p.ph2=(p.ph2||p.ph)+dt*(UI.gira?15:8)}}
+      SC.gente=SC.gente.filter(p=>p.x>-50&&p.x<SC.w+50);SC.gente.sort((a,b)=>a.y-b.y);
+      for(const p of SC.gente){persona(c,p.x,p.y,k*1.05,p,p.stop&&!p.cup&&p.sta?0:p.ph2||0,p.cup);if(SC.w0=='pioggia'){c.fillStyle=p.co;c.beginPath();c.arc(p.x,p.y-66*k,22*k,Math.PI,0);c.fill();RR(c,p.x-1,p.y-68*k,2,30*k,0,'#333')}}
+    }
+    for(const m of SC.monete){m.v-=dt*1.1;m.y-=44*dt;c.globalAlpha=Math.max(0,m.v);CI(c,m.x,m.y,11*k,'#d99a00');CI(c,m.x,m.y-1,9*k,'#ffd61f');c.fillStyle='#8a5a00';c.font='800 '+13*k+'px Figtree,Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('€',m.x,m.y);c.globalAlpha=1}
+    SC.monete=SC.monete.filter(m=>m.v>0);
+    if(SC.w0=='pioggia'){c.strokeStyle='#e4f1fa99';c.lineWidth=1.4;c.beginPath();for(let i=0;i<90;i++){const a=(i*137+t*.12)%SC.w,b=(i*71+t*.55)%SC.h;c.moveTo(a,b);c.lineTo(a-3,b+12)}c.stroke()}
+  }
+  if(!fermo||UI.gira)requestAnimationFrame(disegna);else setTimeout(()=>requestAnimationFrame(disegna),700);
+}
+/* ===== INTERFACCIA ===== */
+const $=i=>document.getElementById(i),SAVE='limonata-srl-v1';
+let S=null;const UI={tab:'negozio',vista:1,q:{},gira:false,per:'ult',prest:5000,rv:'figli'};
+const eu=x=>{const r=Math.round(x);return (r<0?'−':'')+Math.abs(r).toLocaleString('it-IT',{useGrouping:'always'})+' €'};
+const e2=x=>x.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const nu=x=>Math.round(x).toLocaleString('it-IT',{useGrouping:'always'});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const gma=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+const REG={forf:'Ditta individuale, regime forfettario',ord:'Ditta individuale, regime ordinario',srl:'Società a responsabilità limitata (S.r.l.)'};
+const nomeS=x=>TIPI[x.k].n+(S.siti.filter(y=>y.k==x.k).length>1?' '+(S.siti.filter(y=>y.k==x.k).indexOf(x)+1):'');
+const salva=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}};
+let tT;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),3400)};
+const ICO={sole:'<circle cx="17" cy="17" r="8" fill="#f5b800"/><path d="M17 3v4M17 27v4M3 17h4M27 17h4M7 7l3 3M24 24l3 3M27 7l-3 3M10 24l-3 3" stroke="#f5b800" stroke-width="2.6" stroke-linecap="round"/>',nuvole:'<path d="M9 25a6 6 0 0 1 0-12 8 8 0 0 1 15-1 6.500 6.500 0 0 1 1 13z" fill="#8a9bb5"/>',pioggia:'<path d="M9 20a5 5 0 0 1 0-11 8 8 0 0 1 15-1 6 6 0 0 1 1 12z" fill="#6b7f9e"/><path d="M11 24l-2 6M18 24l-2 6M25 24l-2 6" stroke="#1f6fd0" stroke-width="2.600" stroke-linecap="round"/>'};
+const ico=w=>'<svg viewBox="0 0 34 34" role="img" aria-label="'+w+'">'+ICO[w]+'</svg>';
+const TABS=[['negozio','Negozio'],['sedi','Sedi e personale'],['investi','Investimenti'],['rivali','Rivali'],['conti','Conti'],['banca','Banca e fisco'],['parole','Parole']];
+
+function bicchiere(){const r=S.ric,c=clamp((r.lim-30)/170,0,1),n=Math.round(r.ice/28),T=S.prev.reduce((a,d)=>a+d.T,0)/7;let g='';for(let i=0;i<n;i++)g+=`<rect x="${26+(i%3)*18}" y="${34+Math.floor(i/3)*17}" width="15" height="14" rx="3" fill="#fff" opacity=".72" transform="rotate(${i*23%30-15} ${33+(i%3)*18} ${41+Math.floor(i/3)*17})"/>`;
+  return `<svg viewBox="0 0 104 140" aria-hidden="true"><path d="M14 18h76l-9 112a8 8 0 0 1-8 7H31a8 8 0 0 1-8-7z" fill="#d9eef8"/><path d="M17 30h70l-8 98a6 6 0 0 1-6 5H31a6 6 0 0 1-6-5z" fill="hsl(${54-c*6} ${55+c*45}% ${86-c*26}%)"/>${g}<path d="M66 60 80 2" stroke="#e8452c" stroke-width="5" stroke-linecap="round"/><rect x="29" y="${132-r.zuc/9}" width="44" height="${r.zuc/9}" rx="2" fill="#fff" opacity=".9"/><circle cx="24" cy="24" r="15" fill="#f2bd00"/><circle cx="24" cy="24" r="11.500" fill="#fff3a4"/><path d="M24 13v22M13 24h22M16 16l16 16M32 16 16 32" stroke="#f2bd00" stroke-width="1.800"/></svg>`}
+
+function pNegozio(){
+  const st=stima(S),m=st.manca,tot=Object.keys(m).reduce((a,i)=>a+prezzoIng(S,i,m[i]).pu*m[i],0),mostra=i=>i!='te'&&i!='focacce'||S.up[i=='te'?'bollitore':'piastra'];
+  UI.sug=m;
+  return `${S.t<1?'<section class="card gia"><h3>La tua prima settimana</h3><ol class="gui"><li>Guarda le previsioni: il tempo decide quanti clienti passano.</li><li>Prova una ricetta e scegli il prezzo. Quella di partenza si può migliorare.</li><li>Compra le scorte: il consigliato si calcola da solo.</li><li>Premi «Apri la settimana» e leggi dove sono finiti i soldi.</li></ol></section>':''}<section><h2>Previsioni della settimana</h2><div class="meteo">${S.prev.map((d,g)=>`<div class="${d.we?'we':''}">${GIORNI[g].slice(0,3)}${ico(d.w)}${d.T}°</div>`).join('')}</div><p class="nota" style="margin-top:6px">Le previsioni a volte sbagliano. Con il caldo si vendono limonate e granite, con il freddo tè e focacce.</p></section>
+  <div class="g2"><section><h2>Ricetta della limonata</h2><div class="ric"><div id="bic">${bicchiere()}</div><div>
+   ${[['lim','Limoni','g',30,220,5],['zuc','Zucchero','g',0,110,2],['ice','Ghiaccio','g',0,240,10]].map(([k,n,u,a,b,p])=>`<div class="sl"><label for="r-${k}">${n}</label><span id="v-${k}">${S.ric[k]} ${u}</span><input type="range" id="r-${k}" data-r="${k}" min="${a}" max="${b}" step="${p}" value="${S.ric[k]}"></div>`).join('')}
+   <p class="nota" id="ricnota"></p></div></div></section>
+  <section><h2>Menu e prezzi</h2>${Object.keys(PROD).map(p=>{const P=PROD[p];if(P.serve&&!S.up[P.serve])return `<div class="riga inv"><div><b>${P.n}</b><br><small>Ti serve: ${UP[P.serve].n.toLowerCase()}, ${eu(UP[P.serve].cost)}</small></div><button class="s" data-a="tab:investi">Vedi</button></div>`;
+    return `<div class="riga pr"><div><b>${P.n}</b><br><small id="m-${p}"></small></div><input type="range" aria-label="Prezzo ${P.n}" id="p-${p}" data-p="${p}" min="${P.min}" max="${P.max}" step="0.1" value="${S.pz[p]}"><span class="num" style="font-size:21px" id="z-${p}"></span></div>`}).join('')}</section></div>
+  <section><h2>Scorte</h2><p>Per questa settimana ti aspetti circa <b>${nu(st.ord)}</b> ordini.${st.vogliono>st.ord*1.08?` Altri ${nu(st.vogliono-st.ord)} clienti non riusciresti a servirli: serve più personale.`:''}</p>
+   ${Object.keys(ING).filter(mostra).map(i=>{const I=ING[i],q=UI.q[i]??m[i];return `<div class="riga sc"><div><b>${I.n}</b><br><small>In magazzino ${nu(S.stock[i].q)} ${I.u}, ne servono circa ${nu(st.need[i])}</small></div><div class="qt"><button class="s q" data-a="qm:${i}" aria-label="Meno ${I.n}">−</button><input type="number" inputmode="numeric" min="0" id="q-${i}" data-q="${i}" aria-label="Quantità di ${I.n} in ${I.u}" value="${q}"><button class="s q" data-a="qp:${i}" aria-label="Più ${I.n}">+</button></div><small id="c-${i}"></small><button data-a="compra:${i}">Compra</button></div>`}).join('')}
+   <div class="act"><button data-a="tutto" ${tot<=0?'disabled':''}>Compra tutto il consigliato: ${eu(tot)}</button><span class="nota">I limoni perdono l’8% a settimana${S.up.congelatore?'':', il ghiaccio si scioglie tutto'}${S.up.piastra?', le focacce avanzate si buttano':''}.</span></div></section>
+  <section><h2>Pubblicità settimanale</h2><div class="pub">${PUBBL.map((p,i)=>`<button class="s" data-a="pub:${i}" aria-pressed="${S.pub==i}">${p[1]}${p[0]?', '+eu(p[0]):''}</button>`).join('')}</div><p class="nota" style="margin-top:8px">Più sedi hai, più deve essere grande la campagna per farsi notare.</p></section>`}
+
+function pSedi(){
+  return `<section><h2>Le tue sedi</h2><p>Tu vali come una persona a tempo pieno, in una sola sede. Ogni part-time (20 ore) serve circa 42 clienti al giorno. Ti costa ${PAGA} € a settimana, lui riceve circa ${PAGA_NETTA} € netti al mese: la differenza sono tasse, contributi, tredicesima, quattordicesima e TFR.</p>
+  <div class="g2">${S.siti.map(x=>{const T=TIPI[x.k],fb=x.k=='fabbrica',mx=T.max-(S.owner==x.id?2:0);let info='';
+    if(fb)info=`<div class="sl"><label for="pb">Prezzo di una bottiglia ai supermercati, IVA esclusa</label><b id="vpb">${e2(S.pb)}</b><input type="range" id="pb" min="0.6" max="1.6" step="0.01" value="${S.pb}"></div><p class="nota">Produrre una bottiglia costa circa ${e2(.41+.1*ING.limoni.p*S.mk.limoni*.76)} di materiali. I supermercati pagano dopo 30 giorni. Servono almeno ${T.min} operai part-time; ognuno fa 2.500 bottiglie a settimana.</p>`;
+    else{const v=S.prev.reduce((a,d,g)=>{const z=vuole(S,x,d,g);a[0]+=z.n;a[1]+=z.cap;return a},[0,0]);info=`<p style="margin-top:8px">Clienti previsti <b>${nu(v[0])}</b>, ne puoi servire <b>${nu(v[1])}</b>.${v[1]==0?' <span class="male">Senza personale resta chiusa.</span>':v[0]>v[1]*1.05?' <span class="male">Si formerà la coda.</span>':''}</p>`}
+    return `<div class="card"><h3>${nomeS(x)}</h3>${T.mobile?`<label for="sp-${x.id}">Dove lo metti</label><br><select id="sp-${x.id}" data-sp="${x.id}" style="width:100%">${Object.keys(SPOT).map(k=>`<option value="${k}" ${x.spot==k?'selected':''}>${SPOT[k].n}, ${SPOT[k].fee} € a settimana</option>`).join('')}</select><p class="nota" style="margin:6px 0 0">${SPOT[x.spot].x}</p>`:`<p class="nota">Affitto e concessioni ${eu(T.aff)}, bollette e gestione ${eu(T.ute)} a settimana.</p>`}${info}
+     <div class="act"><button class="s q" data-a="lic:${x.id}" aria-label="Licenzia" ${x.add?'':'disabled'}>−</button><b>${x.add} part-time</b><button class="s q" data-a="ass:${x.id}" aria-label="Assumi" ${x.add<mx?'':'disabled'}>+</button><small class="nota">${eu(x.add*PAGA*(fb?1.12:1))} a settimana</small></div>
+     <div class="act">${fb?'':S.owner==x.id?'<span class="bene">Tu lavori qui</span>':`<button class="s" data-a="own:${x.id}">Vai a lavorare qui</button>`}${UI.vista!=x.id?`<button class="s" data-a="vista:${x.id}">Guarda</button>`:''}${x.k!='banco'||S.siti.length>1?`<button class="r" data-a="vendi:${x.id}">Vendi</button>`:''}</div></div>`}).join('')}</div>
+  <p class="nota" style="margin-top:12px">Se licenzi paghi due settimane di preavviso. Se vendi una sede recuperi il 60% del suo valore contabile.</p><button data-a="tab:investi">Apri una nuova sede</button></section>`}
+
+function pInvesti(){
+  const no=c=>S.cash<c?`Ti mancano ${eu(c-S.cash)}`:'';
+  const r=(n,x,c,ex,az,lab,bl)=>`<div class="riga inv"><div><b>${n}</b><br>${x}<br><small>${ex}</small></div><div><button data-a="${az}" ${bl||no(c)?'disabled':''}>${lab||eu(c)}</button>${bl||no(c)?`<br><small>${bl||no(c)}</small>`:''}</div></div>`;
+  return `<section><h2>Nuove sedi</h2><p>Un investimento non è un costo da far pesare tutto subito: si divide negli anni con l’ammortamento.</p>${['chiosco','ape','locale','fabbrica'].map(k=>{const T=TIPI[k],n=S.siti.filter(x=>x.k==k).length;return r(T.n+(n?` (ne hai ${n})`:''),T.x,T.cost,`Ammortamento in ${T.anni} anni: ${eu(T.cost/T.anni/52)} a settimana. ${T.mobile?`Gestione ${eu(T.ute)} più il posto`:`Affitto e gestione ${eu(T.aff+T.ute)}`} a settimana.`,'apri:'+k,'',n>=T.lim?'Hai raggiunto il massimo':T.srl&&S.reg!='srl'?'Serve una S.r.l.':'')}).join('')}
+   ${r(TERRA.n+(S.terra?` (ne hai ${S.terra})`:''),TERRA.x,TERRA.cost,`Il terreno non si ammortizza, perché non si consuma. Coltivarlo costa ${eu(TERRA.cura)} a settimana.`,'apri:terra','',S.terra>=TERRA.lim?'Hai raggiunto il massimo':'')}</section>
+  <section><h2>Attrezzature</h2>${Object.keys(UP).map(k=>r(UP[k].n,UP[k].x,UP[k].cost,S.up[k]?'':'Vale per tutte le sedi, anche future.','up:'+k,S.up[k]?'Comprato':'',S.up[k]?'Già tuo':'')).join('')}</section>
+  ${S.beni.some(b=>b.terra)?`<section><h2>Vendere</h2><button class="r" data-a="vterra">Vendi un ettaro di limoneto</button></section>`:''}`}
+
+function pRivali(){
+  const att=Object.keys(DEAL).filter(d=>d!='jv'&&S.deal[d]>S.t);
+  return `<section><h2>Le catene rivali</h2><p>Più un rivale ti è amico, meno clienti ti porta via e più è facile fare affari insieme.</p>
+  ${att.length?`<div class="card gia" style="margin-bottom:18px"><b>Accordi in corso</b><br>${att.map(d=>`${DEAL[d].n} con ${RIV[S.deal[d+'R']].n}: ancora ${S.deal[d]-S.t} settimane`).join('<br>')}</div>`:''}
+  <div class="pub" style="margin-bottom:14px">${Object.keys(RIV).map(k=>`<button class="s" data-a="rv:${k}" aria-pressed="${UI.rv==k}">${RIV[k].n}</button>`).join('')}</div>
+  ${[UI.rv].map(k=>{const V=RIV[k],s=S.riv[k];if(s.own)return `<div class="card" style="margin-bottom:18px"><h3 style="color:${V.col}">${V.n}</h3><p>È tua. Ti porta in media ${eu(V.ebitda*.7/52)} di utili a settimana.</p></div>`;
+   const p=prezzoRiv(S,k);return `<div class="card" style="margin-bottom:18px"><div class="g2" style="align-items:end"><div><h3 style="color:${V.col}">${V.n}</h3>${V.d}</div><div><div style="display:flex;justify-content:space-between"><b>Rapporto</b><b>${nu(s.rel)} su 100</b></div><div class="bar"><i style="width:${s.rel}%;background:${s.rel>=50?'var(--ver)':s.rel>=25?'#d99a00':'var(--cor)'}"></i></div></div></div>
+   ${Object.keys(DEAL).map(d=>{const D=DEAL[d],on=d!='jv'&&S.deal[d]>S.t,srl=d=='jv'&&S.reg!='srl';return `<div class="riga inv"><div><b>${D.n}</b><br>${D.x}</div><div><button class="${d=='guerra'||d=='cartello'?'r':'s'}" data-a="deal:${k}:${d}" ${on||srl||S.cash<D.costo?'disabled':''}>${d=='guerra'?'Dichiara guerra':d=='cartello'?'Proponi di nascosto':d=='jv'?'Proponi la società':d=='fornitura'?'Proponi l’accordo':'Proponi l’alleanza'}</button><br><small>${on?'Accordo già in corso':srl?'Serve una S.r.l.':S.cash<D.costo?'Ti mancano soldi':d=='guerra'?'':'Probabilità '+nu(probDeal(S,k,d)*100)+'%'}</small></div></div>`}).join('')}
+   <div class="riga inv"><div><b>Compra tutta la catena</b><br>Guadagna circa ${eu(V.ebitda)} l’anno prima di tasse e ammortamenti (EBITDA). Il prezzo è circa ${(p/V.ebitda).toLocaleString('it-IT',{maximumFractionDigits:1})} volte tanto.</div><div><button data-a="riv:${k}" ${S.cash<p||S.reg!='srl'?'disabled':''}>${eu(p)}</button>${S.reg!='srl'?'<br><small>Serve una S.r.l.</small>':S.cash<p?`<br><small>Ti mancano ${eu(p-S.cash)}</small>`:''}</div></div>
+   <div class="act"><button class="s" data-a="pranzo:${k}">Offri un pranzo al titolare: 70 €</button></div></div>`}).join('')}</section>`}
+
+function somma(ws){const o={};for(const k of ['ric','mp','spr','pers','aff','gest','mkt','straord','amm','int','part','inps','imp','ml','ebitda','ante','utile'])o[k]=ws.reduce((a,w)=>a+w[k],0);return o}
+function cascata(o){
+  const mx=Math.max(o.ric,o.mp+o.spr+o.pers+o.aff+o.gest+o.mkt+o.straord+o.amm+o.int+o.inps+o.imp,1);let run=o.ric;
+  const tot=(n,v,c)=>`<div class="${c||'t'}"><span>${n}</span><i style="--l:0%;--p:${clamp(v/mx*100,0,100)}%;--c:${v<0?'var(--cor)':c=='f'?'var(--ver)':'var(--blu)'}"></i><span class="${v<0?'male':''}">${eu(v)}</span></div>`;
+  const men=(n,v)=>{if(Math.abs(v)<.5)return '';const a=run;run-=v;return `<div><span>${n}</span><i style="--l:${clamp(Math.min(a,run)/mx*100,0,100)}%;--p:${clamp((Math.max(0,Math.max(a,run))-Math.max(0,Math.min(a,run)))/mx*100,0,100)}%;--c:${v>0?'#f08a73':'#7fc79a'}"></i><span>${v>0?'−':'+'}${eu(Math.abs(v))}</span></div>`};
+  return `<div class="ce">${tot('Fatturato (ricavi)',o.ric)}${men('Materie prime usate',o.mp)}${men('Sprechi',o.spr)}${tot('Margine lordo',o.ml)}${men('Personale',o.pers)}${men('Affitti e concessioni',o.aff)}${men('Bollette, POS, commercialista',o.gest)}${men('Pubblicità',o.mkt)}${men('Spese straordinarie',o.straord)}${tot('Margine operativo (EBITDA)',o.ebitda)}${men('Ammortamenti',o.amm)}${men('Interessi',o.int)}${men('Utili da altre società',-o.part)}${tot('Utile prima delle tasse',o.ante)}${men('Contributi INPS',o.inps)}${men('Imposte',o.imp)}${tot('Utile netto',o.utile,'f')}</div>`}
+
+function pConti(){
+  const st=S.storico;const P={ult:['Ultima settimana',1],tre:['Ultime 13 settimane',13],ann:['Ultimi 12 mesi',52]};
+  const at=[['Cassa',S.cash],['Crediti da incassare',crediti(S)],['Magazzino',magazz(S)],...(S.deb.iva<0?[['Credito IVA',-S.deb.iva]]:[]),['Sedi, attrezzature e terreni',immob(S)]],pa=[['Prestiti in banca',debBanca(S)],['IVA da versare',Math.max(0,S.deb.iva)],['INPS da versare',S.deb.inps],['Imposte da versare',S.deb.annoc+S.deb.tasse]];
+  return `<div class="g2"><section><h2>Conto economico</h2>${st.length?`<div class="pub" style="margin-bottom:12px">${Object.keys(P).map(k=>`<button class="s" data-a="per:${k}" aria-pressed="${UI.per==k}">${P[k][0]}</button>`).join('')}</div>${cascata(somma(st.slice(-P[UI.per][1])))}`:'<p>Qui vedrai dove finisce ogni euro che incassi. Apri la prima settimana.</p>'}</section>
+  <section><h2>Stato patrimoniale</h2><div class="due">${at.map(a=>`<span>${a[0]}</span><span>${eu(a[1])}</span>`).join('')}<span class="t">Quello che hai (attivo)</span><span class="t">${eu(at.reduce((a,b)=>a+b[1],0))}</span>${pa.map(a=>`<span>${a[0]}</span><span>${eu(a[1])}</span>`).join('')}<span class="t">Quello che devi (passivo)</span><span class="t">${eu(pa.reduce((a,b)=>a+b[1],0))}</span><span class="t">Patrimonio netto</span><span class="t">${eu(patrimonio(S))}</span></div>${S.quota<1?`<p class="nota">La tua quota è il ${S.quota*100}%: ${eu(patrimonio(S)*S.quota)}.</p>`:''}</section></div>
+  ${st.length>1?`<section><h2>Utile netto, settimana per settimana</h2><svg id="graf" role="img" aria-label="Barre dell’utile netto delle ultime settimane"></svg><div id="tip" class="nota">Tocca una barra per vedere i numeri.</div></section>`:''}
+  <section><h2>Obiettivi</h2><ul class="ob">${OBIETTIVI.map(o=>`<li class="${S.ob[o[0]]?'ok':''}">${o[1]}</li>`).join('')}</ul></section>
+  <button class="r" data-a="reset">Ricomincia da zero</button>`}
+function grafico(){const g=$('graf');if(!g)return;const st=S.storico.slice(-(g.clientWidth<560?26:52)),W=g.clientWidth,H=210,L=66,B=26,mx=Math.max(1,...st.map(w=>w.utile)),mn=Math.min(0,...st.map(w=>w.utile)),y=v=>10+(mx-v)/(mx-mn)*(H-B-10),bw=Math.min(24,(W-L)/st.length);
+  g.innerHTML=`<line x1="${L}" x2="${W}" y1="${y(mx)}" y2="${y(mx)}" stroke="#e4e8f2"/><text x="0" y="${y(mx)+5}">${eu(mx)}</text><line x1="${L}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#7a86a3"/><text x="0" y="${y(0)+5}">0 €</text>${mn<-mx*.12?`<text x="0" y="${y(mn)+2}">${eu(mn)}</text>`:''}${st.map((w,i)=>`<rect x="${L+i*bw+1}" y="${Math.min(y(0),y(w.utile))}" width="${bw-2}" height="${Math.max(1,Math.abs(y(w.utile)-y(0)))}" rx="${Math.min(4,bw/4)}" fill="${w.utile<0?'#e34948':'#2a78d6'}"/>`).join('')}<text x="${L}" y="${H-4}">${dataDi(st[0].t).toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</text>${st.length*bw>150?`<text x="${L+st.length*bw}" y="${H-4}" text-anchor="end">${dataDi(st.at(-1).t).toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</text>`:''}`;
+  g.onpointermove=g.onpointerdown=e=>{const i=Math.floor((e.clientX-g.getBoundingClientRect().left-L)/bw),w=st[i];if(w)$('tip').textContent=`Settimana del ${gma(dataDi(w.t))}: fatturato ${eu(w.ric)}, utile netto ${eu(w.utile)}`}}
+
+function scad(){const o=[];for(const [m,g,k,n] of [[5,16,'inps','Contributi INPS'],[5,16,'iva','IVA'],[6,30,'tasse','Imposte dell’anno scorso'],[8,20,'inps','Contributi INPS'],[8,20,'iva','IVA'],[11,16,'inps','Contributi INPS'],[11,16,'iva','IVA'],[2,16,'inps','Contributi INPS'],[3,16,'iva','IVA']]){const t=dataDi(S.t);let d=new Date(t.getFullYear(),m-1,g);if(d<t)d=new Date(t.getFullYear()+1,m-1,g);o.push([d,k,n])}
+  o.sort((a,b)=>a[0]-b[0]);const v={};return o.filter(x=>{if(v[x[1]])return false;v[x[1]]=1;return x[1]!='iva'||S.reg!='forf'})}
+function pBanca(){
+  const mx=maxPrestito(S),d=debBanca(S);UI.prest=clamp(UI.prest,0,mx);
+  return `<div class="g2"><section><h2>Banca</h2><p>Tasso fisso ${(TASSO*100).toLocaleString('it-IT')}% l’anno, rimborso in 5 anni a rate settimanali. Più guadagni, più la banca si fida.</p>
+   <div class="card">${mx>=500?`<div class="sl"><label for="prest">Quanto vuoi chiedere</label><b id="vprest"></b><input type="range" id="prest" min="500" max="${mx}" step="500" value="${UI.prest}"></div><p class="nota" id="nprest"></p><button data-a="prestito">Chiedi il prestito</button>`:'<p>Per ora la banca non ti presta altri soldi: aumenta l’utile o il patrimonio.</p>'}</div>
+   <div class="due" style="margin-top:14px"><span>Debito residuo</span><span>${eu(d)}</span><span>Rata settimanale</span><span>${eu(rata(S))}</span><span>Fido: quanto puoi andare sotto zero</span><span>${eu(fido(S))}</span></div>${d?`<div class="act"><button class="s" data-a="rimborsa" ${S.cash<d?'disabled':''}>Restituisci tutto</button></div>`:''}</section>
+  <section><h2>Fisco</h2><p><b>${REG[S.reg]}</b></p><p>Questi soldi sono nella tua cassa, ma non sono tuoi: sono da versare allo Stato.</p><div class="due">${scad().map(([dt,k,n])=>`<span>${n}<br><small class="nota">${gma(dt)}</small></span><span>${eu(S.deb[k])}${k=='iva'&&S.deb.iva<0?'<br><small class="nota">a tuo credito</small>':''}</span>`).join('')}<span>Imposte di quest’anno<br><small class="nota">si pagano a giugno dell’anno prossimo</small></span><span>${eu(S.deb.annoc)}</span></div></section></div>
+  <section><h2>Che forma ha la tua attività</h2><div class="g2">
+   <div class="card ${S.reg=='forf'?'gia':''}"><h3>Regime forfettario</h3><p>Per chi è piccolo. Paghi il 5% per i primi cinque anni, poi il 15%, ma solo sul 40% del fatturato. Niente IVA. Si esce sopra 85.000 € l’anno, o subito sopra 100.000 €, oppure con più di 20.000 € di spese per il personale.</p>${S.reg=='forf'?`<b>Fatturato di quest’anno: ${eu(S.y.ric)}</b><div class="bar"><i style="width:${clamp(S.y.ric/850,0,100)}%"></i></div>`:''}</div>
+   <div class="card ${S.reg=='ord'?'gia':''}"><h3>Regime ordinario</h3><p>Paghi l’IRPEF sull’utile vero: 23% fino a 28.000 €, 33% fino a 50.000 €, 43% oltre. Versi l’IVA sulle vendite e recuperi quella sugli acquisti.</p></div>
+   <div class="card ${S.reg=='srl'?'gia':''}"><h3>S.r.l.</h3><p>È una società separata da te. Paga l’IRES al 24% e l’IRAP al 3,9% sull’utile. Può comprare altre aziende e aprire lo stabilimento. Il commercialista costa di più.</p>${S.reg!='srl'?`<button data-a="srl" ${S.cash<COSTO_SRL?'disabled':''}>Apri la S.r.l.: ${eu(COSTO_SRL)}</button>`:''}</div></div></section>`}
+
+function pParole(){const w=S.storico.at(-1),u=w?t=>`La tua ultima settimana: ${t}`:()=>'';
+  const L=[['Fatturato (ricavi)','Tutto quello che vendi, prima di togliere i costi. Fatturato alto non vuol dire guadagno alto.',w&&eu(w.ric)],['Margine lordo','Fatturato meno le materie prime. Dice quanto rende il prodotto da solo.',w&&eu(w.ml)],['Costi fissi e variabili','I variabili crescono con le vendite, come i limoni. I fissi li paghi anche se non vendi niente, come l’affitto.',w&&`${eu(w.mp+w.spr)} variabili, ${eu(w.pers+w.aff+w.gest)} quasi fissi`],['EBITDA','Quanto guadagna l’attività prima di ammortamenti, interessi e tasse. Si usa per dire quanto vale un’azienda.',w&&eu(w.ebitda)],['Ammortamento','Il costo di un bene che dura anni, diviso per gli anni in cui lo usi. Un’Ape da 28.000 € in 5 anni pesa circa 108 € a settimana.',w&&eu(w.amm)],['Utile netto','Quello che resta dopo tutti i costi, i contributi e le tasse. È il vero guadagno.',w&&eu(w.utile)],['Utile e cassa non sono la stessa cosa','Se compri un chiosco la cassa scende subito, ma l’utile quasi non cambia. Si può fallire anche con gli utili, se finiscono i contanti.'],['IVA','Una tassa che paga il cliente finale. Tu la incassi e la versi allo Stato. Su bibite e cibo al bar è il 10%, sulle bottiglie il 22%.'],['IRPEF','La tassa sui redditi delle persone, a scaglioni: ogni aliquota vale solo per la fetta di reddito di quello scaglione.'],['IRES e IRAP','Le tasse sugli utili delle società: 24% allo Stato e circa 3,9% alla Regione.'],['Contributi INPS','Servono per la pensione. Un commerciante paga almeno circa 4.600 € l’anno anche se guadagna poco; chi è in forfettario può chiedere il 35% di sconto.'],['Lordo e netto','Il lordo è lo stipendio scritto sul contratto, il netto è quello che arriva in banca. All’azienda un dipendente costa molto più del netto.'],['Patrimonio netto','Quello che hai meno quello che devi. È il punteggio vero del gioco.',eu(patrimonio(S))],['Credito verso clienti','Hai venduto, ma non ti hanno ancora pagato.'],['Economia di scala','Se compri o produci tanto, ogni pezzo costa meno.'],['Joint venture','Due aziende creano insieme un’attività e si dividono utili e rischi.'],['Acquisizione','Comprare un’altra azienda. Il prezzo si calcola spesso come 4-8 volte l’EBITDA.'],['Cartello','Un accordo segreto tra concorrenti per tenere alti i prezzi. È vietato e la multa arriva al 10% del fatturato.']];
+  return `<section><h2>Le parole del business</h2><dl>${L.map(l=>`<div><dt>${l[0]}</dt><dd>${l[1]}${l[2]?`<em>${l[0]=='Patrimonio netto'?'Il tuo adesso: ':'La tua ultima settimana: '}${l[2]}</em>`:''}</dd></div>`).join('')}</dl></section>
+  <section class="card"><h3>Quanto è realistico?</h3><p>Aliquote, contributi e soglie sono quelli italiani del 2026. Prezzi di attrezzature, affitti e stipendi sono stime medie: in una grande città possono essere molto più alti.</p><p style="margin:0">Per semplicità non ci sono gli acconti delle imposte, le addizionali sono fisse al 2% e il titolare non si paga uno stipendio. Nella realtà per aprire una partita IVA bisogna di solito avere 18 anni. Le catene rivali sono inventate.</p></section>`}
+
+/* aggiorna i numeri mentre si muovono i cursori, senza ridisegnare la pagina */
+function vivi(){
+  if(UI.tab=='negozio'){
+    $('ricnota').textContent=`Un bicchiere ti costa ${e2(costoUnit(S,'limonata'))} di ingredienti. Assaggiala con i clienti: a fine settimana ti diranno cosa cambiare.`;
+    for(const p in PROD)if($('p-'+p)){const c=costoUnit(S,p),n=S.pz[p]/(S.reg=='forf'?1:1.1);$('z-'+p).textContent=e2(S.pz[p]);$('m-'+p).textContent=`Costa ${e2(c)}, margine ${e2(n-c)}${S.reg=='forf'?'':' dopo l’IVA'}`}
+    for(const i in ING)if($('q-'+i)){const q=+$('q-'+i).value||0,z=prezzoIng(S,i,q);$('c-'+i).textContent=q?`${eu(z.pu*q)}, ${e2(z.pu)} al ${ING[i].u=='kg'?'kg':'pezzo'} (${z.f})${z.prox&&q>=z.prox[0]*.5?`. Da ${nu(z.prox[0])} costa meno`:''}`:'Hai già abbastanza scorte'}}
+  if($('prest')){const v=+$('prest').value;UI.prest=v;$('vprest').textContent=eu(v);$('nprest').textContent=`Rata iniziale circa ${eu(v/260+v*TASSO/52)} a settimana. In tutto pagherai circa ${eu(v*TASSO*2.5)} di interessi.`}}
+const usc=()=>S.siti.reduce((a,x)=>a+x.add*PAGA+(TIPI[x.k].mobile?SPOT[x.spot].fee:TIPI[x.k].aff)+TIPI[x.k].ute,0)+rata(S)+PUBBL[S.pub][0];
+function testata(){
+  $('nome').textContent=S.nome;$('data').textContent=gma(dataDi(S.t));$('sCassa').textContent=eu(S.cash);$('sCassa').style.color=S.cash<0?'#b52a14':'';$('sPatr').textContent=eu(patrimonio(S)*S.quota);$('sRep').textContent=nu(S.rep)+' su 100';
+  const o=OBIETTIVI.find(o=>!S.ob[o[0]]);$('obt').textContent=o?'Prossimo obiettivo: '+o[1].charAt(0).toLowerCase()+o[1].slice(1):'Hai completato tutti gli obiettivi. Sei un vero imprenditore!';
+  if(UI.gira)return;
+  $('prev').textContent=S.cash<0?`Sei in rosso. Se superi il fido di ${eu(fido(S))} per 4 settimane, l’azienda fallisce.`:`Costi fissi della settimana: circa ${eu(usc())}`;
+  const x=sitoVista(),st=S.prev[0];SC.w0=st.w;$('hud').innerHTML=`<span class="num">${nomeS(x)}</span>${x.spot?SPOT[x.spot].n:x.k=='fabbrica'?'Zona industriale':x.k=='locale'?'Centro storico':'Piazza principale'}`}
+function render(){
+  if(!S)return;testata();
+  $('tabs').innerHTML=TABS.map(t=>`<button role="tab" id="t-${t[0]}" data-a="tab:${t[0]}" aria-selected="${UI.tab==t[0]}">${t[1]}</button>`).join('');
+  const f=document.activeElement,fi=f&&(f.id||f.dataset?.a);
+  $('pan').innerHTML={negozio:pNegozio,sedi:pSedi,investi:pInvesti,rivali:pRivali,conti:pConti,banca:pBanca,parole:pParole}[UI.tab]();
+  if(fi)(document.getElementById(fi)||document.querySelector(`[data-a="${CSS.escape(fi)}"]`))?.focus({preventScroll:true});
+  vivi();grafico();salva()}
+function obiettivi(){const n=[];for(const o of OBIETTIVI)if(!S.ob[o[0]]&&o[2](S)){S.ob[o[0]]=S.t+1;n.push(o)}return n}
+
+/* ---------- finestre ---------- */
+const dlg=$('dlg');let suChiudi=null;
+dlg.addEventListener('cancel',e=>e.preventDefault());
+function finestra(html,opz){return new Promise(ok=>{dlg.innerHTML=html+`<div class="cor" style="padding-top:0"><div class="opz">${opz.map((o,i)=>`<button data-i="${i}" class="${o.c||''}">${o.l}</button>`).join('')}</div></div>`;
+  dlg.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{dlg.close();ok(+b.dataset.i)});if(!dlg.open)dlg.showModal();dlg.scrollTop=0})}
+const avviso=(t,x,b='Ho capito')=>finestra(`<div class="top"><h2>${t}</h2></div><div class="cor"><p>${x}</p></div>`,[{l:b}]);
+const chiedi=async(t,x,si,cl)=>await finestra(`<div class="top"><h2>${t}</h2></div><div class="cor"><p>${x}</p></div>`,[{l:si,c:cl||''},{l:'Annulla',c:'s'}])==0;
+
+function consigli(W,meteo){
+  const c=[],T=meteo.reduce((a,d)=>a+d.T,0)/7;
+  if(W.vend.limonata>0&&W.qm!=null){const g=gusto(S.ric,T);
+    if(g.a<.72)c.push(S.ric.lim<130?'«Sa quasi di acqua.» I clienti vogliono più limone.':'«È fortissima!» C’è troppo limone, e il limone costa.');
+    if(g.z<.72)c.push(g.rap<.29?'«Troppo aspra!» Aggiungi zucchero.':'«Troppo dolce.» Togli un po’ di zucchero.');
+    if(g.i<.72)c.push(S.ric.ice<g.gi?'«È calda!» Con questa temperatura serve più ghiaccio.':'«È tutto ghiaccio.» Con questo tempo mettine meno.');
+    if(!c.length)c.push('«Buonissima!» La ricetta piace: non cambiarla, regola solo il ghiaccio in base al caldo.')}
+  if(W.persi.scorte>W.ord*.06+5)c.push(`Hai finito ${W.manc.map(i=>ING[i].n.toLowerCase()).join(' e ')}: hai perso circa ${nu(W.persi.scorte)} vendite.`);
+  if(W.persi.coda>W.ord*.12+10)c.push(`Circa ${nu(W.persi.coda)} clienti se ne sono andati per la coda. Assumi, oppure alza un po’ i prezzi.`);
+  for(const p in PROD)if(attivo(S,p)&&S.pz[p]>PROD[p].ref*1.3){c.push(`${PROD[p].n} a ${e2(S.pz[p])} è cara: molti guardano il prezzo e vanno via.`);break}
+  if(W.spr>60&&W.spr>W.ric*.05)c.push(`Hai buttato ${eu(W.spr)} di merce. Compra quantità più vicine a quelle che servono.`);
+  if(W.utile<0)c.push('Settimana in perdita: i costi fissi hanno superato il margine. Guarda quale voce pesa di più.');
+  if(S.cash<debStato(S)&&debStato(S)>300)c.push(`Attenzione: devi ${eu(debStato(S))} allo Stato e in cassa ne hai meno.`);
+  return c.slice(0,3).concat(W.avv)}
+
+async function gioca(){
+  if(UI.gira)return;
+  if(!negozi(S).some(x=>unita(S,x)))return toast('Nessuna sede ha personale: assegna qualcuno in Sedi.');
+  if(!S.up.gestionale){const st=stima(S),scarsi=Object.keys(st.manca).filter(i=>S.stock[i].q<st.need[i]*.55&&st.need[i]>0);
+    if(scarsi.length&&!await chiedi('Hai poche scorte',`Ti mancano ${scarsi.map(i=>ING[i].n.toLowerCase()).join(', ')}. Se apri così perderai molte vendite.`,'Apro lo stesso','r'))return}
+  UI.gira=true;UI.q={};const vis=sitoVista(),meteo=S.meteo,{W,log}=settimana(S);salva();
+  const cassa0=W.cash;$('apri').disabled=true;$('salta').hidden=false;document.querySelector('#scena').scrollIntoView({block:'nearest'});scrollTo({top:0});
+  let salta=false,sv;$('salta').onclick=()=>{salta=true;sv&&sv()};SC.gente=[];let inc=0,cl=0;
+  for(let g=0;g<7&&!salta;g++){const G=log[g],z=G.siti[vis.id];SC.w0=G.d.w;if(z){SC.flusso=clamp(2+z.foot/900,1.5,9);SC.compra=clamp(z.n/Math.max(1,z.foot)*7+.08,.04,.8)*(z.n?1:0)}
+    inc+=G.inc;for(const k in G.siti)cl+=G.siti[k].n;$('hud').innerHTML=`<span class="num">${GIORNI[g].charAt(0).toUpperCase()+GIORNI[g].slice(1)}, ${G.d.T}°</span>Incasso ${eu(inc)}, ${nu(cl)} vendite`;
+    await new Promise(r=>{sv=r;setTimeout(r,fermo?350:1150)})}
+  UI.gira=false;SC.flusso=1.2;SC.compra=.25;SC.monete=[];$('salta').hidden=true;$('apri').disabled=false;render();
+  const cs=consigli(W,meteo);
+  await finestra(`<div class="top"><b>Settimana del ${gma(dataDi(W.t))}</b><span class="num" style="display:block">${eu(W.utile)}</span>${W.utile<0?'di perdita netta':'di utile netto'}, con ${nu(W.ord)} vendite</div><div class="cor">${cascata(somma([W]))}${W.versa.length?`<p style="margin-top:12px"><b>Hai versato allo Stato:</b> ${W.versa.map(v=>v[0]+' '+eu(v[1])).join(', ')}. Era già contato nelle settimane passate, ma i soldi escono adesso.</p>`:''}${cs.length?`<div class="cons">${cs.map(c=>`<p>${c}</p>`).join('')}</div>`:''}</div>`,[{l:'Continua'}]);
+  await dopo()}
+async function dopo(){
+  while(S.avvisi.length){const a=S.avvisi.shift();salva();await avviso(a[0],a[1])}
+  const nuovi=obiettivi();
+  if(nuovi.some(o=>o[0]=='mil'))await avviso('Un milione di euro!',`${esc(S.nome)} vale più di 1.000.000 € netti. Hai cominciato con un banchetto e 3.000 € in cassa, ${S.t} settimane fa. Puoi continuare: ci sono ancora catene da comprare.`,'Continuo a giocare');
+  else if(nuovi.length)toast('Obiettivo raggiunto: '+nuovi[0][1]);
+  if(S.finita){await avviso('L’azienda è fallita',`Sei rimasto oltre il fido per 4 settimane e la banca ha chiuso i conti. Hai resistito ${S.t} settimane e il patrimonio era di ${eu(patrimonio(S))}. ${patrimonio(S)>0?'Avevi beni di valore, ma non contanti: succede anche alle aziende vere.':'Capita anche ai migliori imprenditori.'}`,'Ricomincio con quello che ho imparato');return nuova()}
+  if(S.crisi)await avviso('Sei oltre il fido',`Sei sotto di ${eu(-S.cash)} e la banca ti concede ${eu(fido(S))}. Hai ancora ${4-S.crisi} settimane: chiedi un prestito, vendi una sede o taglia i costi.`);
+  render();
+  const ev=EVENTI.find(e=>e.id==S.evento);
+  if(ev){const i=await finestra(`<div class="top"><h2>${ev.t}</h2></div><div class="cor"><p>${ev.x(S)}</p></div>`,ev.o);S.evento=null;const m=ev.o[i].f(S);render();await avviso(ev.t,m,'Continua');render()}
+  salva()}
+
+async function nuova(){
+  let nome='';await new Promise(ok=>{dlg.innerHTML=`<div class="top"><h2 style="font-size:34px">Da un banchetto a un’azienda</h2></div><div class="cor"><p>Hai 18 anni e 5.000 € di risparmi. Con i primi 2.000 € ti sei messo in regola:</p><div class="due" style="margin-bottom:14px"><span>Banchetto, ombrellone e attrezzi</span><span>1.150 €</span><span>Registratore di cassa e POS</span><span>480 €</span><span>Permessi e corso di igiene HACCP</span><span>220 €</span><span>Partita IVA e Camera di Commercio</span><span>150 €</span><span class="t">Ti restano in cassa</span><span class="t">3.000 €</span></div><p>Ogni settimana compri le scorte, decidi ricetta e prezzi e apri. Poi investi, assumi, ti allei con i rivali. L’obiettivo è un milione di euro di patrimonio netto.</p><label for="nn">Come si chiama la tua attività?</label><br><input type="text" id="nn" maxlength="22" value="Limonata" style="width:100%"><div class="opz"><button id="via">Comincia</button></div></div>`;
+    if(!dlg.open)dlg.showModal();const v=()=>{nome=$('nn').value.trim();dlg.close();ok()};$('via').onclick=v;$('nn').onkeydown=e=>{if(e.key=='Enter')v()}});
+  S=nuovaPartita(nome);UI.vista=1;UI.q={};UI.tab='negozio';SC.key='';render()}
+
+/* ---------- comandi ---------- */
+const AZ={
+  tab(k){UI.tab=k;render();const n=document.querySelector('nav');if(n.getBoundingClientRect().top<=0)scrollTo({top:n.offsetTop});$('t-'+k).scrollIntoView({inline:'center',block:'nearest'})},
+  qm(i){muovi(i,-1)},qp(i){muovi(i,1)},
+  compra(i){const e=compra(S,i,+$('q-'+i).value||0);if(e)return toast(e);delete UI.q[i];render()},
+  tutto(){const m=stima(S).manca;let e;for(const i in m)if(m[i]&&(e=compra(S,i,m[i])))break;UI.q={};render();toast(e||'Scorte pronte per la settimana.')},
+  pub(i){S.pub=+i;render()},per(k){UI.per=k;render()},rv(k){UI.rv=k;render()},
+  ass(i){S.siti.find(x=>x.id==i).add++;render()},
+  async lic(i){const x=S.siti.find(x=>x.id==i);if(await chiedi('Licenziare una persona?',`Paghi due settimane di preavviso: ${eu(PAGA*2)}.`,'Licenzia','r')){licenzia(S,x);render()}},
+  own(i){S.owner=+i;const x=S.siti.find(x=>x.id==i);x.add=Math.min(x.add,TIPI[x.k].max-2);UI.vista=x.id;render()},
+  vista(i){UI.vista=+i;render();scrollTo({top:0,behavior:'smooth'})},
+  async vendi(i){const b=S.beni.find(b=>b.sito==i),x=S.siti.find(x=>x.id==i);if(await chiedi('Vendere la sede?',`${nomeS(x)}: a bilancio vale ${eu(b.vn)}, ma usata la vendi a ${eu(b.vn*.6)}.`,'Vendi','r')){const e=vendiBene(S,b);if(e)toast(e);UI.vista=S.siti[0].id;render()}},
+  async vterra(){const b=S.beni.find(b=>b.terra);if(await chiedi('Vendere il limoneto?',`Incassi ${eu(b.vn*.95)}, dopo le spese di agenzia.`,'Vendi','r')){vendiBene(S,b);render()}},
+  async apri(k){const c=k=='terra'?TERRA:TIPI[k];if(!await chiedi('Confermi l’investimento?',`${c.n}: ${eu(c.cost)}. In cassa ti resteranno ${eu(S.cash-c.cost)}. Ricordati le scorte e i ${eu(Math.max(0,debStato(S)))} che devi allo Stato.`,'Compra'))return;
+    const e=apri(S,k);if(e)return toast(e);if(k!='terra'){UI.vista=S.siti.at(-1).id;UI.tab='sedi'}render();traguardi();scrollTo({top:0,behavior:'smooth'});toast(k=='terra'?'Il limoneto è tuo. I limoni arrivano in magazzino ogni settimana.':'Sede aperta. Ora scegli il personale.')},
+  up(k){const e=potenzia(S,k);if(e)return toast(e);render();traguardi();toast(UP[k].n+': comprato.')},
+  async deal(r,d){if((d=='guerra'||d=='cartello')&&!await chiedi(DEAL[d].n,d=='guerra'?'Il rapporto crollerà e anche gli altri rivali si fideranno meno di te. Sicuro?':'La legge sulla concorrenza lo vieta: se l’Antitrust vi scopre paghi fino al 10% del fatturato annuo. Vuoi rischiare?','Vado avanti','r'))return;
+    const [ok,m]=accordo(S,r,d);render();await avviso(ok?'Accordo fatto':'Niente accordo',m,'Continua');traguardi()},
+  pranzo(r){const e=pranzo(S,r);render();toast(e||'Bel pranzo: il rapporto con '+RIV[r].n+' migliora.')},
+  async riv(r){const p=prezzoRiv(S,r);if(!await chiedi('Comprare '+RIV[r].n+'?',`Paghi ${eu(p)}. Entro circa ${nu(p/(RIV[r].ebitda*.7))} anni di utili ti sei ripagato la spesa.`,'Firma il contratto'))return;const e=acquisisci(S,r);render();if(e)toast(e);else{await avviso('Acquisizione completata',RIV[r].n+' ora fa parte del tuo gruppo. Un concorrente in meno e un utile in più ogni settimana.');traguardi()}},
+  prestito(){const v=+$('prest').value,e=prestito(S,v);render();toast(e||`La banca ti ha versato ${eu(v)}. Ora hai un debito.`)},
+  rimborsa(){const e=rimborsa(S);render();toast(e||'Debito chiuso: niente più interessi.')},
+  async srl(){if(await chiedi('Aprire una S.r.l.?',`Notaio, registro imprese e pratiche: ${eu(COSTO_SRL)}. Da qui in poi versi l’IVA e paghi circa il 28% sull’utile. Con utili bassi il forfettario costa meno.`,'Vado dal notaio')){const e=apriSrl(S);render();toast(e||'Ora sei amministratore di una S.r.l.');traguardi()}},
+  async reset(){if(await chiedi('Ricominciare da zero?','La partita di adesso sarà cancellata.','Ricomincia','r'))nuova()}
+};
+function muovi(i,d){const e=$('q-'+i),q=+e.value||0,st=ING[i].step*(q>=ING[i].step*(d>0?20:21)?10:1);e.value=UI.q[i]=Math.max(0,q+d*st);vivi()}
+function traguardi(){const n=obiettivi();if(n.length){testata();salva();setTimeout(()=>toast('Obiettivo raggiunto: '+n[0][1]),1800)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||UI.gira)return;const [a,...r]=b.dataset.a.split(':');AZ[a](...r)});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(UI.gira)return;
+  if(d.r){S.ric[d.r]=+t.value;$('v-'+d.r).textContent=t.value+' g';$('bic').innerHTML=bicchiere();vivi()}
+  else if(d.p){S.pz[d.p]=+t.value;vivi()}
+  else if(d.q){UI.q[d.q]=Math.max(0,Math.round(+t.value||0));vivi()}
+  else if(t.id=='pb'){S.pb=+t.value;$('vpb').textContent=e2(S.pb)}
+  else if(t.id=='prest')vivi()});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(UI.gira)return;if(d.sp){const x=S.siti.find(x=>x.id==d.sp);x.spot=e.target.value;UI.vista=x.id;render()}else if(d.r||d.p||e.target.id=='pb')render()});
+$('apri').onclick=gioca;
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>S&&grafico(),150)});
+document.fonts?.ready.then(()=>{SC.key=''});
+
+function avvia(dati){
+  let s=dati&&dati.S;if(!s)try{s=JSON.parse(localStorage.getItem(SAVE))}catch(e){}
+  if(s&&s.v==1&&!s.finita){S=s;UI.vista=S.siti[0].id;render();if(S.evento||S.avvisi.length)dopo()}else nuova();
+  requestAnimationFrame(disegna)}
+const caldo=window.claude?.hot;caldo?.snapshot?.(()=>({S}));
+if(caldo?.ready)caldo.ready(avvia);else avvia(caldo?.data);
+</script>
+</body>
+</html>
