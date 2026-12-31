@@ -21,7 +21,7 @@ header{background:var(--gia)}
 header .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-block:10px}
 h1{font-size:30px}header small{display:block;font:600 14px Figtree,sans-serif}
 .stat{display:flex;gap:8px 26px;flex-wrap:wrap;margin-left:auto}
-.stat div{font-size:14px;font-weight:600}.stat .num{font-size:23px;display:block}
+.stat button,.stat button:hover:not(:disabled){background:none;color:inherit;padding:0;text-align:left;font-size:14px;font-weight:600;line-height:1.35;border-radius:4px;text-decoration:underline dotted;text-underline-offset:3px}.cmd{display:flex;gap:8px}header button.s{background:#fff}.stat .num{font-size:23px;display:block}
 header a{color:var(--ink);font-weight:600;font-size:14px}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:8px 16px;font-weight:800;background:var(--blu);color:#fff}
@@ -36,7 +36,7 @@ button.q{width:44px;padding:0;font-size:20px}
 #hud{position:absolute;left:max(16px,calc(50% - 564px));top:14px;background:#fff;border-radius:12px;padding:8px 14px;font-weight:600;max-width:calc(100% - 32px)}
 #hud .num{font-size:22px;display:block}
 #salta{position:absolute;right:16px;top:14px}
-#ob{background:var(--blu);color:#fff}#ob .w{padding-block:9px;font-weight:600}
+#ob{background:var(--blu);color:#fff}#ob .w{padding-block:7px;font-weight:600;display:flex;gap:12px;justify-content:space-between;align-items:center;line-height:1.3}#ob button{flex:none}
 nav{border-bottom:2px solid var(--lin);position:sticky;top:0;background:#fff;z-index:3}
 nav .w{display:flex;overflow-x:auto;gap:2px;scrollbar-width:none}
 nav button{background:none;color:var(--mut);border-radius:0;flex:none;padding:12px 13px;border-bottom:4px solid transparent}
@@ -63,6 +63,20 @@ label{font-weight:600}
 .card.gia{background:var(--gia2)}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 .pub{display:flex;flex-wrap:wrap;gap:8px}.pub button[aria-pressed=true]{background:var(--blu);color:#fff}
+/* menu iniziale */
+.casa header,.casa #ob,.casa nav,.casa main,.casa #giu,.casa #hud{display:none}.casa{padding-bottom:0;background:var(--gia);min-height:100vh}.casa #toast{bottom:auto;top:16px}
+.casa #scena canvas{height:clamp(230px,44vh,430px)}
+#casa{padding-block:26px 40px;margin-bottom:0;text-align:center}#casa h1{font-size:clamp(42px,9vw,68px)}#casa p{margin:8px auto 18px;font-size:18px}
+#casa .menu{display:grid;gap:10px;max-width:420px;margin:auto}#casa .menu button{min-height:52px}#casa .menu .big{font:400 24px 'Lilita One',Figtree,sans-serif;min-height:64px}
+#casa .menu .s{background:#fff}#casa .part{background:#fff;border-radius:16px;padding:14px 18px;font-weight:600}#casa a{color:var(--ink);font-weight:600;display:inline-block;padding:12px}
+/* passi della settimana */
+.passi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.passi button{background:#e9eef8;color:var(--ink);padding:8px 4px;font-size:15px;line-height:1.2}.passi button:hover:not(:disabled){background:#d8e2f4}
+.passi button.ok{background:#d5efdf}.passi button[aria-current]{background:var(--blu);color:#fff}
+.fai{background:var(--gia2);border-radius:16px;padding:16px 18px;margin-bottom:20px}.fai h2{font-size:26px}.fai p{margin:0;font-size:17px}.fai p+p{margin-top:8px}
+.giud{font-weight:800;padding:3px 10px;border-radius:8px;background:#fde2dc;color:#9c2511;justify-self:start;font-size:15px}.giud.ok{background:#d5efdf;color:#14613a}
+details{margin-top:16px;border-top:1px solid var(--lin)}summary{cursor:pointer;font-weight:800;padding:12px 0;min-height:44px}
+.sem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;font-size:18px}.sem>:nth-child(even){text-align:right;font-weight:800}.sem small{display:block;color:var(--mut);font-size:14px}.sem .f{border-top:3px solid var(--ink);padding-top:8px;font-weight:800;font-size:20px}
 /* cascata dal fatturato all'utile */
 .ce{display:grid;gap:2px}
 .ce>div{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 104px;gap:10px;align-items:center;padding:5px 0;font-size:15px}
@@ -91,17 +105,19 @@ dialog h2{margin:0}dialog .opz{display:grid;gap:8px;margin-top:16px}dialog .opz 
 .cons{background:#e4f3fb;border-radius:12px;padding:12px 14px;margin:14px 0}.cons p:last-child{margin:0}
 #toast{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:9;width:max-content;max-width:calc(100vw - 32px);opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
 .male{color:#b52a14;font-weight:600}.bene{color:var(--ver);font-weight:600}
-@media(max-width:620px){h1{font-size:25px}.stat{margin:0;gap:4px 20px}.stat .num{font-size:20px}.sc{grid-template-columns:minmax(0,1fr) auto}.pr{grid-template-columns:minmax(0,1fr) auto}.pr input[type=range]{grid-column:1/-1;order:3}.ric{grid-template-columns:76px minmax(0,1fr);gap:12px}.ce>div{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) 92px;font-size:14px}#hud{font-size:14px;padding:6px 11px}#hud .num{font-size:19px}main{padding-top:18px}.inv{grid-template-columns:minmax(0,1fr)}#giu button{font-size:18px;padding:10px 16px}#giu .w{font-size:14px}}
+@media(max-width:620px){#scena canvas{height:190px}header .w>div:first-child{flex:1}.stat{order:3;width:100%;justify-content:space-between}.passi button{font-size:14px}h1{font-size:25px}.stat{margin:0;gap:4px 20px}.stat .num{font-size:20px}.sc{grid-template-columns:minmax(0,1fr) auto}.pr{grid-template-columns:minmax(0,1fr) auto}.pr input[type=range]{grid-column:1/-1;order:3}.ric{grid-template-columns:76px minmax(0,1fr);gap:12px}.ce>div{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) 92px;font-size:14px}#hud{font-size:14px;padding:6px 11px}#hud .num{font-size:19px}main{padding-top:18px}.inv{grid-template-columns:minmax(0,1fr)}#giu button{font-size:18px;padding:10px 16px}#giu .w{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="w">
-  <div><h1 id="nome">Limonata S.r.l.</h1><small><span id="data"></span> <a href="index.html" id="torna">Tutti i giochi</a></small></div>
-  <div class="stat"><div>Cassa<span class="num" id="sCassa"></span></div><div>Patrimonio netto<span class="num" id="sPatr"></span></div><div>Reputazione<span class="num" id="sRep"></span></div></div>
+  <div><h1 id="nome">Limonata S.r.l.</h1><small id="data"></small></div>
+  <div class="cmd"><button class="s" data-a="aiuto">Aiuto</button><button class="s" data-a="esci">Esci</button></div>
+  <div class="stat"><button data-a="cosa:cassa">Cassa<span class="num" id="sCassa"></span></button><button data-a="cosa:patr">Patrimonio netto<span class="num" id="sPatr"></span></button><button data-a="cosa:rep">Reputazione<span class="num" id="sRep"></span></button></div>
 </div></header>
 <div id="scena"><canvas id="cv" role="img" aria-label="La tua attività con i clienti che passano"></canvas><div id="hud" aria-live="off"></div><button id="salta" class="s" hidden>Salta</button></div>
-<div id="ob"><div class="w" id="obt"></div></div>
+<section id="casa" class="w" hidden></section>
+<div id="ob"><div class="w"><span id="obt"></span><button class="s" data-a="come" id="comeb">Come si fa?</button></div></div>
 <nav><div class="w" role="tablist" id="tabs"></div></nav>
 <main class="w" id="pan"></main>
 <div id="giu"><div class="w"><span id="prev"></span><button id="apri">Apri la settimana</button></div></div>
@@ -175,7 +191,7 @@ function nuovaPartita(nome){
     ric:{lim:80,zuc:40,ice:60},pz:{},on:{limonata:1,granita:1,te:1,focaccia:1},up:{},
     siti:[{id:1,k:'banco',spot:'parco',add:0}],owner:1,nid:2,terra:0,beni:[{sito:1,n:'Banchetto e registratore di cassa',costo:1630,vn:1630,anni:5}],
     prestiti:[],crediti:[],deb:{iva:0,inps:0,annoc:0,tasse:0},y:nuovoAnno(),perdite:0,pub:0,eff:[],
-    riv:{},deal:{},storico:[],pend:{straord:0,mkt:0,altri:0},quota:1,crisi:0,ob:{},evento:null,visti:{},pb:.95,brand:.35,avvisi:[]};
+    riv:{},deal:{},storico:[],pend:{straord:0,mkt:0,altri:0},quota:1,crisi:0,ob:{},evento:null,visti:{},pb:.95,brand:.35,avvisi:[],sbl:0};
   for(const k in ING){s.stock[k]={q:0,v:0};s.mk[k]=1}
   for(const k in PROD)s.pz[k]=PROD[k].ref;
   for(const k in RIV)s.riv[k]={rel:RIV[k].rel,val:RIV[k].val,own:0,pranzo:-9};
@@ -206,10 +222,11 @@ function gusto(ric,T){
   return {q:.4*a+.35*z+.25*i,a,z,i,rap,gi};
 }
 const qual=(s,p,T)=>p=='limonata'?gusto(s.ric,T).q:.82;
-function appeal(s,p,T){ // quanto il prezzo convince i clienti
+function appeal(s,p,T,soloPrezzo){ // quanto il prezzo convince i clienti
   const P=PROD[p],q=qual(s,p,T),wtp=P.ref*(.8+.35*q)*(1+(s.rep-50)/500), pr=s.pz[p];
   const cart=s.deal.cartello>s.t?1.12:1;
-  return Math.pow(P.ref/pr,.35)/(1+Math.exp((pr-wtp*1.2*cart)/(P.ref*.16)))*(.55+.5*q);
+  const ok=1/(1+Math.exp((pr-wtp*1.2*cart)/(P.ref*.16))); // quota di clienti che accetta il prezzo
+  return soloPrezzo?ok:Math.pow(P.ref/pr,.35)*ok*(.55+.5*q);
 }
 const attivo=(s,p)=>s.on[p]&&(!PROD[p].serve||s.up[PROD[p].serve]);
 const unita=(s,x)=>x.add+(s.owner==x.id?2:0);
@@ -462,7 +479,7 @@ function settimana(s){
   meteoNuovo(s);
   // evento
   s.evento=null;
-  if(!s.finita&&s.t>2&&R()<.42){const c=EVENTI.filter(e=>(!e.se||e.se(s))&&(s.visti[e.id]??-99)<s.t-(e.ogni||26));if(c.length){s.evento=scegli(c).id;s.visti[s.evento]=s.t}}
+  if(!s.finita&&s.t>4&&R()<.42){const c=EVENTI.filter(e=>(!e.se||e.se(s))&&(s.visti[e.id]??-99)<s.t-(e.ogni||26));if(c.length){s.evento=scegli(c).id;s.visti[s.evento]=s.t}}
   return {W,log};
 }
 
@@ -519,8 +536,8 @@ const EVENTI=[
 
 /* ---------- obiettivi ---------- */
 const OBIETTIVI=[
- ['utile','Chiudi una settimana con un utile netto positivo',s=>s.storico.some(w=>w.utile>0)],
- ['mille','Supera 1.000 € di fatturato in una settimana',s=>s.storico.some(w=>w.ric>1000)],
+ ['utile','Chiudi la prima settimana in utile',s=>s.storico.some(w=>w.utile>0)],
+ ['mille','Vendi per più di 1.000 € in una settimana',s=>s.storico.some(w=>w.ric>1000)],
  ['prodotto','Aggiungi un secondo prodotto al menu',s=>s.up.granitore||s.up.piastra||s.up.bollitore],
  ['chiosco','Apri la tua seconda sede',s=>s.siti.length>1],
  ['dip','Assumi la prima persona',s=>s.siti.some(x=>x.add>0)],
@@ -600,12 +617,12 @@ function bar(c,x,y,k){RR(c,x-150*k,y-196*k,300*k,196*k,0,'#f6d58b');RR(c,x+86*k,
   tenda(c,x-146*k,y-112*k,292*k,22*k,k,15);insegna(c,x-100*k,y-146*k,200*k,30*k,k)}
 function stab(c,x,y,k){for(let i=0;i<4;i++)PO(c,'#8b99b3',x-190*k+i*95*k,y-120*k,x-95*k+i*95*k,y-120*k,x-95*k+i*95*k,y-156*k);RR(c,x-190*k,y-122*k,380*k,122*k,0,'#c8d1e0');RR(c,x-190*k,y-122*k,380*k,8*k,0,'#6d7c99');RR(c,x+150*k,y-222*k,24*k,102*k,2,'#e98a62');RR(c,x+150*k,y-206*k,24*k,12*k,0,'#fff');RR(c,x-172*k,y-74*k,344*k,74*k,3*k,'#33466b');insegna(c,x-90*k,y-112*k,180*k,30*k,k);RR(c,x-190*k,y-18*k,380*k,12*k,3*k,'#10214a')}
 function bottiglia(c,x,y,k){RR(c,x-6*k,y-26*k,12*k,26*k,3*k,'#ffe14a');RR(c,x-3*k,y-38*k,6*k,14*k,2*k,'#e9f7fd');RR(c,x-3.5*k,y-41*k,7*k,4*k,1,'#e8452c');RR(c,x-6*k,y-18*k,12*k,9*k,0,'#fff')}
-const sitoVista=()=>S.siti.find(x=>x.id==UI.vista)||S.siti[0];
+const sitoVista=()=>S&&!UI.casa?S.siti.find(x=>x.id==UI.vista)||S.siti[0]:{k:'banco',spot:'lungomare',id:0};
 const luogoDi=x=>x.spot||{chiosco:'piazza',locale:'centro',fabbrica:'fabbrica'}[x.k];
 function nuovaPersona(fila){const d=R()<.5?1:-1,k=SC.h/320;return {x:d>0?-30:SC.w+30,d,v:(38+R()*34)*k,y:SC.h*(.86+R()*.11),co:scegli(['#1f4fa8','#e8452c','#1f8a4c','#7a3fa0','#ff9d2e','#d9e2ee','#e06a9a']),pa:scegli(['#2c3550','#6b5b4b','#3f5f8a','#8a8f9c']),pe:scegli(['#f0c6a0','#d99b6c','#8d5a3b','#f5d3b3']),ca:scegli(['#2b1b12','#5b3a21','#c98f3a','#1a1a1a','#8a8a8a']),lu:R()<.4,ph:R()*6,stop:fila,sta:0,cup:0}}
 function disegna(t){
   const dt=Math.min(.05,(t-SC.t0)/1000||0);SC.t0=t;const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
-  if(S&&r.width&&r.bottom>0){
+  if(r.width&&r.bottom>0){
     if(SC.w!=r.width||SC.h!=r.height){SC.w=r.width;SC.h=r.height;cv.width=r.width*d;cv.height=r.height*d;SC.key='';SC.gente=[]}
     const x=sitoVista(),lu=luogoDi(x),key=lu+SC.w0;if(key!=SC.key){SC.bg=sfondo(lu,SC.w0);SC.key=key}
     const k=SC.h/320,c=cx,bx=SC.w*(SC.w<620?.5:.44),G=SC.h*.8;c.setTransform(d,0,0,d,0,0);c.drawImage(SC.bg,0,0,SC.w,SC.h);
@@ -628,7 +645,7 @@ function disegna(t){
 }
 /* ===== INTERFACCIA ===== */
 const $=i=>document.getElementById(i),SAVE='limonata-srl-v1';
-let S=null;const UI={tab:'negozio',vista:1,q:{},gira:false,per:'ult',prest:5000,rv:'figli'};
+let S=null;const UI={tab:'negozio',vista:1,q:{},gira:false,per:'ult',prest:5000,rv:'figli',passo:0,casa:true,man:false,comprato:false};
 const eu=x=>{const r=Math.round(x);return (r<0?'−':'')+Math.abs(r).toLocaleString('it-IT',{useGrouping:'always'})+' €'};
 const e2=x=>x.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 const nu=x=>Math.round(x).toLocaleString('it-IT',{useGrouping:'always'});
@@ -636,35 +653,53 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const gma=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
 const REG={forf:'Ditta individuale, regime forfettario',ord:'Ditta individuale, regime ordinario',srl:'Società a responsabilità limitata (S.r.l.)'};
 const nomeS=x=>TIPI[x.k].n+(S.siti.filter(y=>y.k==x.k).length>1?' '+(S.siti.filter(y=>y.k==x.k).indexOf(x)+1):'');
-const salva=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}};
+const salva=()=>{if(S)try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}};
 let tT;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),3400)};
 const ICO={sole:'<circle cx="17" cy="17" r="8" fill="#f5b800"/><path d="M17 3v4M17 27v4M3 17h4M27 17h4M7 7l3 3M24 24l3 3M27 7l-3 3M10 24l-3 3" stroke="#f5b800" stroke-width="2.6" stroke-linecap="round"/>',nuvole:'<path d="M9 25a6 6 0 0 1 0-12 8 8 0 0 1 15-1 6.500 6.500 0 0 1 1 13z" fill="#8a9bb5"/>',pioggia:'<path d="M9 20a5 5 0 0 1 0-11 8 8 0 0 1 15-1 6 6 0 0 1 1 12z" fill="#6b7f9e"/><path d="M11 24l-2 6M18 24l-2 6M25 24l-2 6" stroke="#1f6fd0" stroke-width="2.600" stroke-linecap="round"/>'};
 const ico=w=>'<svg viewBox="0 0 34 34" role="img" aria-label="'+w+'">'+ICO[w]+'</svg>';
-const TABS=[['negozio','Negozio'],['sedi','Sedi e personale'],['investi','Investimenti'],['rivali','Rivali'],['conti','Conti'],['banca','Banca e fisco'],['parole','Parole']];
+const TABS=[['negozio','Questa settimana'],['sedi','Sedi e personale'],['investi','Investimenti'],['rivali','Rivali'],['conti','Conti'],['banca','Banca e fisco'],['parole','Parole']];
 
 function bicchiere(){const r=S.ric,c=clamp((r.lim-30)/170,0,1),n=Math.round(r.ice/28),T=S.prev.reduce((a,d)=>a+d.T,0)/7;let g='';for(let i=0;i<n;i++)g+=`<rect x="${26+(i%3)*18}" y="${34+Math.floor(i/3)*17}" width="15" height="14" rx="3" fill="#fff" opacity=".72" transform="rotate(${i*23%30-15} ${33+(i%3)*18} ${41+Math.floor(i/3)*17})"/>`;
   return `<svg viewBox="0 0 104 140" aria-hidden="true"><path d="M14 18h76l-9 112a8 8 0 0 1-8 7H31a8 8 0 0 1-8-7z" fill="#d9eef8"/><path d="M17 30h70l-8 98a6 6 0 0 1-6 5H31a6 6 0 0 1-6-5z" fill="hsl(${54-c*6} ${55+c*45}% ${86-c*26}%)"/>${g}<path d="M66 60 80 2" stroke="#e8452c" stroke-width="5" stroke-linecap="round"/><rect x="29" y="${132-r.zuc/9}" width="44" height="${r.zuc/9}" rx="2" fill="#fff" opacity=".9"/><circle cx="24" cy="24" r="15" fill="#f2bd00"/><circle cx="24" cy="24" r="11.500" fill="#fff3a4"/><path d="M24 13v22M13 24h22M16 16l16 16M32 16 16 32" stroke="#f2bd00" stroke-width="1.800"/></svg>`}
 
+const PASSI=['Tempo','Ricetta','Prezzi','Scorte'];
+const Tm=()=>S.prev.reduce((a,d)=>a+d.T,0)/7;
+const mobili=()=>S.siti.filter(x=>TIPI[x.k].mobile);
+/* mancano scorte importanti rispetto a quello che serve? */
+function scarse(){const st=stima(S);return S.up.gestionale?[]:Object.keys(st.manca).filter(i=>st.need[i]>0&&S.stock[i].q<st.need[i]*.9)}
+function giudizi(){const g=gusto(S.ric,Tm()),r=S.ric;return {
+  lim:g.a>.85?[1,'Limone giusto']:[0,r.lim<130?'Sa di acqua: metti più limone':'Troppo forte: metti meno limone'],
+  zuc:g.z>.85?[1,'Dolcezza giusta']:[0,g.rap<.29?'Troppo aspra: metti più zucchero':'Troppo dolce: metti meno zucchero'],
+  ice:g.i>.85?[1,'Fresca al punto giusto']:[0,r.ice<g.gi?'Troppo calda: metti più ghiaccio':'Troppo ghiaccio per questo tempo: mettine meno']}}
+function giudPrezzo(p){const a=appeal(S,p,Tm(),1),q=S.pz[p]/PROD[p].ref;return a<.35?[0,'Troppo caro: quasi nessuno compra']:a<.65?[0,'Caro: perdi parecchi clienti']:q<.75?[0,'Molto basso: guadagni poco']:[1,'Prezzo buono']}
+const fai=(t,...p)=>`<div class="fai"><h2>${t}</h2>${p.map(x=>`<p>${x}</p>`).join('')}</div>`;
 function pNegozio(){
-  const st=stima(S),m=st.manca,tot=Object.keys(m).reduce((a,i)=>a+prezzoIng(S,i,m[i]).pu*m[i],0),mostra=i=>i!='te'&&i!='focacce'||S.up[i=='te'?'bollitore':'piastra'];
-  UI.sug=m;
-  return `${S.t<1?'<section class="card gia"><h3>La tua prima settimana</h3><ol class="gui"><li>Guarda le previsioni: il tempo decide quanti clienti passano.</li><li>Prova una ricetta e scegli il prezzo. Quella di partenza si può migliorare.</li><li>Compra le scorte: il consigliato si calcola da solo.</li><li>Premi «Apri la settimana» e leggi dove sono finiti i soldi.</li></ol></section>':''}<section><h2>Previsioni della settimana</h2><div class="meteo">${S.prev.map((d,g)=>`<div class="${d.we?'we':''}">${GIORNI[g].slice(0,3)}${ico(d.w)}${d.T}°</div>`).join('')}</div><p class="nota" style="margin-top:6px">Le previsioni a volte sbagliano. Con il caldo si vendono limonate e granite, con il freddo tè e focacce.</p></section>
-  <div class="g2"><section><h2>Ricetta della limonata</h2><div class="ric"><div id="bic">${bicchiere()}</div><div>
-   ${[['lim','Limoni','g',30,220,5],['zuc','Zucchero','g',0,110,2],['ice','Ghiaccio','g',0,240,10]].map(([k,n,u,a,b,p])=>`<div class="sl"><label for="r-${k}">${n}</label><span id="v-${k}">${S.ric[k]} ${u}</span><input type="range" id="r-${k}" data-r="${k}" min="${a}" max="${b}" step="${p}" value="${S.ric[k]}"></div>`).join('')}
-   <p class="nota" id="ricnota"></p></div></div></section>
-  <section><h2>Menu e prezzi</h2>${Object.keys(PROD).map(p=>{const P=PROD[p];if(P.serve&&!S.up[P.serve])return `<div class="riga inv"><div><b>${P.n}</b><br><small>Ti serve: ${UP[P.serve].n.toLowerCase()}, ${eu(UP[P.serve].cost)}</small></div><button class="s" data-a="tab:investi">Vedi</button></div>`;
-    return `<div class="riga pr"><div><b>${P.n}</b><br><small id="m-${p}"></small></div><input type="range" aria-label="Prezzo ${P.n}" id="p-${p}" data-p="${p}" min="${P.min}" max="${P.max}" step="0.1" value="${S.pz[p]}"><span class="num" style="font-size:21px" id="z-${p}"></span></div>`}).join('')}</section></div>
-  <section><h2>Scorte</h2><p>Per questa settimana ti aspetti circa <b>${nu(st.ord)}</b> ordini.${st.vogliono>st.ord*1.08?` Altri ${nu(st.vogliono-st.ord)} clienti non riusciresti a servirli: serve più personale.`:''}</p>
-   ${Object.keys(ING).filter(mostra).map(i=>{const I=ING[i],q=UI.q[i]??m[i];return `<div class="riga sc"><div><b>${I.n}</b><br><small>In magazzino ${nu(S.stock[i].q)} ${I.u}, ne servono circa ${nu(st.need[i])}</small></div><div class="qt"><button class="s q" data-a="qm:${i}" aria-label="Meno ${I.n}">−</button><input type="number" inputmode="numeric" min="0" id="q-${i}" data-q="${i}" aria-label="Quantità di ${I.n} in ${I.u}" value="${q}"><button class="s q" data-a="qp:${i}" aria-label="Più ${I.n}">+</button></div><small id="c-${i}"></small><button data-a="compra:${i}">Compra</button></div>`}).join('')}
-   <div class="act"><button data-a="tutto" ${tot<=0?'disabled':''}>Compra tutto il consigliato: ${eu(tot)}</button><span class="nota">I limoni perdono l’8% a settimana${S.up.congelatore?'':', il ghiaccio si scioglie tutto'}${S.up.piastra?', le focacce avanzate si buttano':''}.</span></div></section>
-  <section><h2>Pubblicità settimanale</h2><div class="pub">${PUBBL.map((p,i)=>`<button class="s" data-a="pub:${i}" aria-pressed="${S.pub==i}">${p[1]}${p[0]?', '+eu(p[0]):''}</button>`).join('')}</div><p class="nota" style="margin-top:8px">Più sedi hai, più deve essere grande la campagna per farsi notare.</p></section>`}
+  const k=UI.passo,T=Tm(),testa=`<div class="passi">${PASSI.map((n,i)=>`<button data-a="passo:${i}" class="${i<k?'ok':''}" ${i==k?'aria-current="step"':''}>${i+1}. ${n}</button>`).join('')}</div>`;
+  const cons=`${conta(['pioggia'])>=3?'Pioverà spesso: passeranno pochi clienti, compra poco.':T>=25?'Farà caldo: la limonata andrà a ruba e servirà tanto ghiaccio.':T>=16?'Tempo mite: una settimana normale.':'Farà freddo: si vende poca limonata'+(S.up.bollitore||S.up.piastra?', punta su tè e focacce.':'. In Investimenti puoi sbloccare tè caldo e focacce.')}`;
+  if(k==0)return testa+fai('Guarda che tempo farà',`${cons} Quando hai visto, premi <b>Avanti</b> in basso.`)+
+   `<section><div class="meteo">${S.prev.map((d,g)=>`<div class="${d.we?'we':''}">${GIORNI[g].slice(0,3)}${ico(d.w)}${d.T}°</div>`).join('')}</div><p class="nota" style="margin-top:6px">In giallo il weekend. A volte le previsioni sbagliano.</p></section>`+
+   (S.t>0&&mobili().length?`<section><h2>Dove vai questa settimana?</h2><p>Ogni posto ha un costo e clienti diversi. Puoi cambiarlo ogni settimana.</p><div class="g2">${mobili().map(x=>`<div><label for="sp-${x.id}">${nomeS(x)}</label>${scegliPosto(x)}</div>`).join('')}</div></section>`:'')+
+   (S.t>=3?`<section class="card"><h3>Hai fretta?</h3><p>Tieni ricetta e prezzi come sono, compra le scorte consigliate e apri subito.</p><button data-a="veloce">Settimana veloce</button></section>`:'');
+  if(k==1)return testa+fai('Prepara la limonata','Muovi i tre cursori finché tutte le scritte diventano <b>verdi</b>. Più è buona, più clienti torneranno.')+
+   `<section class="ric"><div id="bic">${bicchiere()}</div><div>${[['lim','Limone',30,220,5],['zuc','Zucchero',0,110,2],['ice','Ghiaccio',0,240,10]].map(([k,n,a,b,p])=>`<div class="sl"><label for="r-${k}">${n}</label><span id="v-${k}">${S.ric[k]} g</span><input type="range" id="r-${k}" data-r="${k}" min="${a}" max="${b}" step="${p}" value="${S.ric[k]}"><span class="giud" id="g-${k}"></span></div>`).join('')}<p id="ricnota" style="margin-top:14px"></p></div></section>`;
+  if(k==2)return testa+fai('Scegli il prezzo','Prezzo alto: guadagni di più su ogni bicchiere, ma vendi meno. Prezzo basso: il contrario. Cerca la scritta <b>verde</b>.')+
+   `<section>${Object.keys(PROD).filter(p=>attivo(S,p)).map(p=>`<div class="riga pr"><div><b>${PROD[p].n}</b><br><small id="m-${p}"></small></div><input type="range" aria-label="Prezzo ${PROD[p].n}" id="p-${p}" data-p="${p}" min="${PROD[p].min}" max="${PROD[p].max}" step="0.1" value="${S.pz[p]}"><span class="num" style="font-size:21px" id="z-${p}"></span><span class="giud" id="g-${p}" style="grid-column:1/-1;order:4"></span></div>`).join('')}<p style="margin-top:12px" id="vog"></p></section>`+
+   (S.t>=2?`<section><h2>Vuoi fare pubblicità?</h2><p>Porta più clienti, ma la paghi ogni settimana. Più sedi hai, più grande deve essere.</p><div class="pub">${PUBBL.map((p,i)=>`<button class="s" data-a="pub:${i}" aria-pressed="${S.pub==i}">${p[1]}${p[0]?', '+eu(p[0]):''}</button>`).join('')}</div></section>`:'');
+  const st=stima(S),m=st.manca,tot=Object.keys(m).reduce((a,i)=>a+prezzoIng(S,i,m[i]).pu*m[i],0),manca=scarse().length,mostra=i=>i!='te'&&i!='focacce'||S.up[i=='te'?'bollitore':'piastra'];
+  return testa+(S.up.gestionale?fai('Le scorte si ordinano da sole','Il gestionale compra quello che serve. Premi <b>Apri il negozio</b> in basso.'):manca&&UI.comprato?fai('Scorte ridotte','Non hai abbastanza ingredienti per tutti i clienti. Puoi aprire lo stesso, oppure chiedere un prestito in Banca e fisco.'):manca?fai('Compra gli ingredienti',`Ti aspetti circa <b>${nu(st.ord)} clienti</b>. Ho calcolato io quello che serve: costa <b>${eu(tot)}</b>. Premi <b>Compra le scorte</b> in basso.`):fai('Sei pronto!','Hai abbastanza scorte. Premi <b>Apri il negozio</b> in basso e guarda come va.'))+
+   (st.vogliono>st.ord*1.08?`<p class="male">Verrebbero altri ${nu(st.vogliono-st.ord)} clienti, ma non riesci a servirli tutti${S.t>=3?': assumi qualcuno in Sedi e personale':''}.</p>`:'')+
+   `<section><div class="due">${Object.keys(ING).filter(mostra).map(i=>`<span>${ING[i].n}</span><span class="${st.need[i]>0&&S.stock[i].q<st.need[i]*.9?'male':'bene'}">hai ${nu(S.stock[i].q)} ${ING[i].u}, servono ${nu(st.need[i])}</span>`).join('')}</div>
+   <details id="man" ${UI.man?'open':''}><summary>Scelgo io le quantità</summary>${Object.keys(ING).filter(mostra).map(i=>{const I=ING[i];return `<div class="riga sc"><b>${I.n}</b><div class="qt"><button class="s q" data-a="qm:${i}" aria-label="Meno ${I.n}">−</button><input type="number" inputmode="numeric" min="0" id="q-${i}" data-q="${i}" aria-label="Quantità di ${I.n} in ${I.u}" value="${UI.q[i]??m[i]}"><button class="s q" data-a="qp:${i}" aria-label="Più ${I.n}">+</button></div><small id="c-${i}"></small><button data-a="compra:${i}">Compra</button></div>`}).join('')}<p class="nota">Chi compra tanto paga meno. Ma i limoni perdono l’8% a settimana${S.up.congelatore?'':', il ghiaccio si scioglie tutto'}${S.up.piastra?', le focacce avanzate si buttano':''}.</p></details>
+   ${manca&&!UI.comprato?'<button class="s" data-a="lostesso">Apri lo stesso, senza comprare altro</button>':''}</section>`}
+const conta=w=>S.prev.filter(d=>w.includes(d.w)).length;
+const scegliPosto=x=>`<select id="sp-${x.id}" data-sp="${x.id}" style="width:100%">${Object.keys(SPOT).map(k=>`<option value="${k}" ${x.spot==k?'selected':''}>${SPOT[k].n}, ${SPOT[k].fee} € a settimana</option>`).join('')}</select><p class="nota" style="margin:6px 0 0">${SPOT[x.spot].x} Clienti previsti: circa <b>${nu(S.prev.reduce((a,d,g)=>a+vuole(S,x,d,g).n,0))}</b>.</p>`;
 
 function pSedi(){
   return `<section><h2>Le tue sedi</h2><p>Tu vali come una persona a tempo pieno, in una sola sede. Ogni part-time (20 ore) serve circa 42 clienti al giorno. Ti costa ${PAGA} € a settimana, lui riceve circa ${PAGA_NETTA} € netti al mese: la differenza sono tasse, contributi, tredicesima, quattordicesima e TFR.</p>
   <div class="g2">${S.siti.map(x=>{const T=TIPI[x.k],fb=x.k=='fabbrica',mx=T.max-(S.owner==x.id?2:0);let info='';
     if(fb)info=`<div class="sl"><label for="pb">Prezzo di una bottiglia ai supermercati, IVA esclusa</label><b id="vpb">${e2(S.pb)}</b><input type="range" id="pb" min="0.6" max="1.6" step="0.01" value="${S.pb}"></div><p class="nota">Produrre una bottiglia costa circa ${e2(.41+.1*ING.limoni.p*S.mk.limoni*.76)} di materiali. I supermercati pagano dopo 30 giorni. Servono almeno ${T.min} operai part-time; ognuno fa 2.500 bottiglie a settimana.</p>`;
     else{const v=S.prev.reduce((a,d,g)=>{const z=vuole(S,x,d,g);a[0]+=z.n;a[1]+=z.cap;return a},[0,0]);info=`<p style="margin-top:8px">Clienti previsti <b>${nu(v[0])}</b>, ne puoi servire <b>${nu(v[1])}</b>.${v[1]==0?' <span class="male">Senza personale resta chiusa.</span>':v[0]>v[1]*1.05?' <span class="male">Si formerà la coda.</span>':''}</p>`}
-    return `<div class="card"><h3>${nomeS(x)}</h3>${T.mobile?`<label for="sp-${x.id}">Dove lo metti</label><br><select id="sp-${x.id}" data-sp="${x.id}" style="width:100%">${Object.keys(SPOT).map(k=>`<option value="${k}" ${x.spot==k?'selected':''}>${SPOT[k].n}, ${SPOT[k].fee} € a settimana</option>`).join('')}</select><p class="nota" style="margin:6px 0 0">${SPOT[x.spot].x}</p>`:`<p class="nota">Affitto e concessioni ${eu(T.aff)}, bollette e gestione ${eu(T.ute)} a settimana.</p>`}${info}
+    return `<div class="card"><h3>${nomeS(x)}</h3>${T.mobile?`<label for="sp-${x.id}">Dove lo metti</label>${scegliPosto(x)}`:`<p class="nota">Affitto e concessioni ${eu(T.aff)}, bollette e gestione ${eu(T.ute)} a settimana.</p>`}${info}
      <div class="act"><button class="s q" data-a="lic:${x.id}" aria-label="Licenzia" ${x.add?'':'disabled'}>−</button><b>${x.add} part-time</b><button class="s q" data-a="ass:${x.id}" aria-label="Assumi" ${x.add<mx?'':'disabled'}>+</button><small class="nota">${eu(x.add*PAGA*(fb?1.12:1))} a settimana</small></div>
      <div class="act">${fb?'':S.owner==x.id?'<span class="bene">Tu lavori qui</span>':`<button class="s" data-a="own:${x.id}">Vai a lavorare qui</button>`}${UI.vista!=x.id?`<button class="s" data-a="vista:${x.id}">Guarda</button>`:''}${x.k!='banco'||S.siti.length>1?`<button class="r" data-a="vendi:${x.id}">Vendi</button>`:''}</div></div>`}).join('')}</div>
   <p class="nota" style="margin-top:12px">Se licenzi paghi due settimane di preavviso. Se vendi una sede recuperi il 60% del suo valore contabile.</p><button data-a="tab:investi">Apri una nuova sede</button></section>`}
@@ -701,8 +736,8 @@ function pConti(){
   return `<div class="g2"><section><h2>Conto economico</h2>${st.length?`<div class="pub" style="margin-bottom:12px">${Object.keys(P).map(k=>`<button class="s" data-a="per:${k}" aria-pressed="${UI.per==k}">${P[k][0]}</button>`).join('')}</div>${cascata(somma(st.slice(-P[UI.per][1])))}`:'<p>Qui vedrai dove finisce ogni euro che incassi. Apri la prima settimana.</p>'}</section>
   <section><h2>Stato patrimoniale</h2><div class="due">${at.map(a=>`<span>${a[0]}</span><span>${eu(a[1])}</span>`).join('')}<span class="t">Quello che hai (attivo)</span><span class="t">${eu(at.reduce((a,b)=>a+b[1],0))}</span>${pa.map(a=>`<span>${a[0]}</span><span>${eu(a[1])}</span>`).join('')}<span class="t">Quello che devi (passivo)</span><span class="t">${eu(pa.reduce((a,b)=>a+b[1],0))}</span><span class="t">Patrimonio netto</span><span class="t">${eu(patrimonio(S))}</span></div>${S.quota<1?`<p class="nota">La tua quota è il ${S.quota*100}%: ${eu(patrimonio(S)*S.quota)}.</p>`:''}</section></div>
   ${st.length>1?`<section><h2>Utile netto, settimana per settimana</h2><svg id="graf" role="img" aria-label="Barre dell’utile netto delle ultime settimane"></svg><div id="tip" class="nota">Tocca una barra per vedere i numeri.</div></section>`:''}
-  <section><h2>Obiettivi</h2><ul class="ob">${OBIETTIVI.map(o=>`<li class="${S.ob[o[0]]?'ok':''}">${o[1]}</li>`).join('')}</ul></section>
-  <button class="r" data-a="reset">Ricomincia da zero</button>`}
+  <section><h2>Missioni</h2><ul class="ob">${OBIETTIVI.map(o=>`<li class="${S.ob[o[0]]?'ok':''}">${o[1]}</li>`).join('')}</ul></section>
+`}
 function grafico(){const g=$('graf');if(!g)return;const st=S.storico.slice(-(g.clientWidth<560?26:52)),W=g.clientWidth,H=210,L=66,B=26,mx=Math.max(1,...st.map(w=>w.utile)),mn=Math.min(0,...st.map(w=>w.utile)),y=v=>10+(mx-v)/(mx-mn)*(H-B-10),bw=Math.min(24,(W-L)/st.length);
   g.innerHTML=`<line x1="${L}" x2="${W}" y1="${y(mx)}" y2="${y(mx)}" stroke="#e4e8f2"/><text x="0" y="${y(mx)+5}">${eu(mx)}</text><line x1="${L}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#7a86a3"/><text x="0" y="${y(0)+5}">0 €</text>${mn<-mx*.12?`<text x="0" y="${y(mn)+2}">${eu(mn)}</text>`:''}${st.map((w,i)=>`<rect x="${L+i*bw+1}" y="${Math.min(y(0),y(w.utile))}" width="${bw-2}" height="${Math.max(1,Math.abs(y(w.utile)-y(0)))}" rx="${Math.min(4,bw/4)}" fill="${w.utile<0?'#e34948':'#2a78d6'}"/>`).join('')}<text x="${L}" y="${H-4}">${dataDi(st[0].t).toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</text>${st.length*bw>150?`<text x="${L+st.length*bw}" y="${H-4}" text-anchor="end">${dataDi(st.at(-1).t).toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</text>`:''}`;
   g.onpointermove=g.onpointerdown=e=>{const i=Math.floor((e.clientX-g.getBoundingClientRect().left-L)/bw),w=st[i];if(w)$('tip').textContent=`Settimana del ${gma(dataDi(w.t))}: fatturato ${eu(w.ric)}, utile netto ${eu(w.utile)}`}}
@@ -727,25 +762,72 @@ function pParole(){const w=S.storico.at(-1),u=w?t=>`La tua ultima settimana: ${t
 
 /* aggiorna i numeri mentre si muovono i cursori, senza ridisegnare la pagina */
 function vivi(){
-  if(UI.tab=='negozio'){
-    $('ricnota').textContent=`Un bicchiere ti costa ${e2(costoUnit(S,'limonata'))} di ingredienti. Assaggiala con i clienti: a fine settimana ti diranno cosa cambiare.`;
-    for(const p in PROD)if($('p-'+p)){const c=costoUnit(S,p),n=S.pz[p]/(S.reg=='forf'?1:1.1);$('z-'+p).textContent=e2(S.pz[p]);$('m-'+p).textContent=`Costa ${e2(c)}, margine ${e2(n-c)}${S.reg=='forf'?'':' dopo l’IVA'}`}
-    for(const i in ING)if($('q-'+i)){const q=+$('q-'+i).value||0,z=prezzoIng(S,i,q);$('c-'+i).textContent=q?`${eu(z.pu*q)}, ${e2(z.pu)} al ${ING[i].u=='kg'?'kg':'pezzo'} (${z.f})${z.prox&&q>=z.prox[0]*.5?`. Da ${nu(z.prox[0])} costa meno`:''}`:'Hai già abbastanza scorte'}}
+  const gi=(id,g)=>{const e=$('g-'+id);if(e){e.textContent=g[1];e.className='giud'+(g[0]?' ok':'')}};
+  if($('ricnota')){const g=giudizi();for(const k in g)gi(k,g[k]);const q=gusto(S.ric,Tm()).q;$('ricnota').innerHTML=`Voto dei clienti: <b>${nu(q*10)} su 10</b>. Gli ingredienti di un bicchiere ti costano <b>${e2(costoUnit(S,'limonata'))}</b>.`}
+  if($('vog')){const st=stima(S);$('vog').innerHTML=`Con questi prezzi ti aspetti circa <b>${nu(st.ord)} clienti</b> in tutta la settimana.`;
+    for(const p in PROD)if($('p-'+p)){const c=costoUnit(S,p),n=S.pz[p]/(S.reg=='forf'?1:1.1);gi(p,giudPrezzo(p));$('z-'+p).textContent=e2(S.pz[p]);$('m-'+p).textContent=`Farla costa ${e2(c)}: ti restano ${e2(n-c)}${S.reg=='forf'?'':' dopo l’IVA'}`}}
+  for(const i in ING)if($('q-'+i)){const q=+$('q-'+i).value||0,z=prezzoIng(S,i,q);$('c-'+i).textContent=q?`${eu(z.pu*q)}, ${e2(z.pu)} al ${ING[i].u=='kg'?'kg':'pezzo'} (${z.f})${z.prox&&q>=z.prox[0]*.5?`. Da ${nu(z.prox[0])} costa meno`:''}`:'Hai già abbastanza scorte'}
   if($('prest')){const v=+$('prest').value;UI.prest=v;$('vprest').textContent=eu(v);$('nprest').textContent=`Rata iniziale circa ${eu(v/260+v*TASSO/52)} a settimana. In tutto pagherai circa ${eu(v*TASSO*2.5)} di interessi.`}}
 const usc=()=>S.siti.reduce((a,x)=>a+x.add*PAGA+(TIPI[x.k].mobile?SPOT[x.spot].fee:TIPI[x.k].aff)+TIPI[x.k].ute,0)+rata(S)+PUBBL[S.pub][0];
 function testata(){
-  $('nome').textContent=S.nome;$('data').textContent=gma(dataDi(S.t));$('sCassa').textContent=eu(S.cash);$('sCassa').style.color=S.cash<0?'#b52a14':'';$('sPatr').textContent=eu(patrimonio(S)*S.quota);$('sRep').textContent=nu(S.rep)+' su 100';
-  const o=OBIETTIVI.find(o=>!S.ob[o[0]]);$('obt').textContent=o?'Prossimo obiettivo: '+o[1].charAt(0).toLowerCase()+o[1].slice(1):'Hai completato tutti gli obiettivi. Sei un vero imprenditore!';
+  $('nome').textContent=S.nome;$('data').textContent=`Settimana ${S.t+1}, ${gma(dataDi(S.t))}`;$('sCassa').textContent=eu(S.cash);$('sCassa').style.color=S.cash<0?'#b52a14':'';$('sPatr').textContent=eu(patrimonio(S)*S.quota);$('sRep').textContent=nu(S.rep)+' su 100';
+  const n=OBIETTIVI.findIndex(o=>!S.ob[o[0]]);$('obt').textContent=n<0?'Hai completato tutte le missioni!':`Missione ${n+1} di ${OBIETTIVI.length}: ${OBIETTIVI[n][1]}`;$('comeb').hidden=n<0;
   if(UI.gira)return;
-  $('prev').textContent=S.cash<0?`Sei in rosso. Se superi il fido di ${eu(fido(S))} per 4 settimane, l’azienda fallisce.`:`Costi fissi della settimana: circa ${eu(usc())}`;
+  $('prev').textContent=S.cash<0?`Sei in rosso. Se superi il fido di ${eu(fido(S))} per 4 settimane, l’azienda fallisce.`:UI.tab!='negozio'?'Quando hai finito qui, torna alla settimana.':UI.passo<3?`Passo ${UI.passo+1} di 4`:`Costi fissi di questa settimana: circa ${eu(usc())}`;
+  $('apri').textContent=UI.tab!='negozio'?'Torna alla settimana':UI.passo<3?'Avanti':scarse().length&&!UI.comprato?'Compra le scorte':'Apri il negozio';
   const x=sitoVista(),st=S.prev[0];SC.w0=st.w;$('hud').innerHTML=`<span class="num">${nomeS(x)}</span>${x.spot?SPOT[x.spot].n:x.k=='fabbrica'?'Zona industriale':x.k=='locale'?'Centro storico':'Piazza principale'}`}
 function render(){
-  if(!S)return;testata();
-  $('tabs').innerHTML=TABS.map(t=>`<button role="tab" id="t-${t[0]}" data-a="tab:${t[0]}" aria-selected="${UI.tab==t[0]}">${t[1]}</button>`).join('');
+  if(!S||UI.casa)return;if(!aperta(UI.tab))UI.tab='negozio';testata();
+  $('tabs').parentElement.hidden=S.t<1;
+  $('tabs').innerHTML=TABS.filter(t=>aperta(t[0])).map(t=>`<button role="tab" id="t-${t[0]}" data-a="tab:${t[0]}" aria-selected="${UI.tab==t[0]}">${t[1]}</button>`).join('');
   const f=document.activeElement,fi=f&&(f.id||f.dataset?.a);
   $('pan').innerHTML={negozio:pNegozio,sedi:pSedi,investi:pInvesti,rivali:pRivali,conti:pConti,banca:pBanca,parole:pParole}[UI.tab]();
   if(fi)(document.getElementById(fi)||document.querySelector(`[data-a="${CSS.escape(fi)}"]`))?.focus({preventScroll:true});
   vivi();grafico();salva()}
+/* ---------- sezioni che si aprono poco a poco ---------- */
+const SBL=[
+ [1,'conti','Conti','Qui vedi dove finisce ogni euro e quanto vale la tua attività. Nella sezione <b>Parole</b> trovi il significato di termini come fatturato, margine e utile netto.','parole'],
+ [2,'investi','Investimenti','Con i soldi guadagnati puoi comprare attrezzature e nuove sedi. Consiglio: comincia dallo spremiagrumi o da un secondo prodotto, poi metti da parte i soldi per il chiosco.'],
+ [3,'sedi','Sedi e personale','Qui assumi persone e decidi dove lavori tu. Ogni persona può servire un certo numero di clienti: se vedi la coda, ti serve aiuto.'],
+ [4,'rivali','Rivali','In città ci sono tre catene concorrenti. Puoi allearti con loro, fare la guerra dei prezzi o, un giorno, comprarle. Per cominciare offri un pranzo a Limoncella & Figli e poi proponi un’alleanza.'],
+ [5,'banca','Banca e fisco','Qui puoi chiedere un prestito per crescere più in fretta e vedi le tasse da pagare. Attenzione: una parte dei soldi in cassa è dello Stato.']];
+const aperta=k=>{if(k=='negozio')return true;const b=SBL.find(x=>x[1]==k||x[4]==k);return S.t>=b[0]||k=='banca'&&S.cash<0};
+/* come si completa ogni missione: spiegazione e sezione in cui andare */
+const COME={
+ utile:['Segui i 4 passi: guarda il tempo, sistema la ricetta finché è tutta verde, scegli il prezzo, compra le scorte. Poi apri il negozio.','negozio'],
+ mille:['Servono più clienti o prezzi migliori. Tieni la ricetta tutta verde, scegli il posto con più clienti previsti e prova un po’ di pubblicità. Con il caldo è più facile.','negozio'],
+ prodotto:['In Investimenti compra il bollitore (tè caldo, 290 €), la piastra (focacce, 950 €) o il granitore (granita, 1.800 €).','investi'],
+ chiosco:['Metti da parte 14.500 € e compra il chiosco in Investimenti. Tieni qualche migliaio di euro per le scorte. Se vuoi fare prima, puoi chiedere un prestito in Banca.','investi'],
+ dip:['Vai in Sedi e personale e premi + sulla sede dove si forma la coda, o dove non lavora nessuno.','sedi'],
+ ally:['Vai in Rivali. Offri un pranzo a Limoncella & Figli per farteli amici, poi premi «Proponi l’alleanza».','rivali'],
+ cinq:['Il patrimonio netto è quello che hai meno quello che devi. Cresce quando chiudi le settimane in utile. Apri nuove sedi e tienile piene di clienti.','conti'],
+ srl:['In Banca e fisco premi «Apri la S.r.l.». Costa 2.600 €. Conviene quando gli utili sono alti e serve per lo stabilimento e per comprare i rivali.','banca'],
+ terra:['Il limoneto costa 55.000 € e lo trovi in Investimenti. Avrai limoni tuoi tutto l’anno.','investi'],
+ bar:['Il bar in centro costa 145.000 €. Lavora anche d’inverno, ma ha bisogno di almeno 6 part-time. Valuta un prestito.','investi'],
+ fab:['Lo stabilimento costa 620.000 € e serve una S.r.l. Lo trovi in Investimenti.','investi'],
+ riv:['La più economica è Limoncella & Figli. Più il rapporto è buono, più il prezzo scende. Serve una S.r.l.','rivali'],
+ mil:['Continua a investire gli utili: più sedi, stabilimento, catene rivali.','conti'],
+ tutti:['Compra anche Zio Fresco e Casa Agrumé nella sezione Rivali.','rivali']};
+const AIUTO={
+ negozio:'Ogni settimana fai 4 passi: <b>tempo</b>, <b>ricetta</b>, <b>prezzi</b>, <b>scorte</b>. Il pulsante giallo in basso ti porta sempre al passo successivo. Alla fine apri il negozio e vedi quanto hai guadagnato.',
+ sedi:'Ogni sede ha bisogno di persone. Guarda «Clienti previsti» e «ne puoi servire»: se i clienti sono di più, premi + per assumere. Se sono molti meno, stai pagando troppo personale.',
+ investi:'Compra solo se dopo ti restano i soldi per le scorte. Le attrezzature costano poco e aiutano subito; una nuova sede porta molti più clienti, ma ha affitto e personale da pagare ogni settimana.',
+ rivali:'Scegli una catena. La barra dice quanto siete amici: più è alta, più è facile che accettino. Un pranzo costa 70 € e migliora il rapporto. L’alleanza per gli acquisti ti fa pagare meno gli ingredienti.',
+ conti:'Il conto economico parte da quello che incassi e toglie i costi uno alla volta, fino all’utile netto. Lo stato patrimoniale confronta quello che hai con quello che devi.',
+ banca:'Un prestito ti fa crescere prima, ma paghi una rata ogni settimana. Sotto vedi le tasse: tieni sempre in cassa almeno quella cifra, perché alla scadenza la devi versare.',
+ parole:'Qui trovi le parole del business spiegate in modo semplice, con i numeri della tua partita.'};
+const COSA={cassa:['Cassa','Sono i soldi che puoi spendere adesso. Se restano troppo sotto zero per 4 settimane, l’azienda fallisce.'],
+ patr:['Patrimonio netto','È il tuo punteggio: soldi, scorte, sedi e attrezzature, meno i debiti e le tasse da pagare. Per vincere devi arrivare a 1.000.000 €.'],
+ rep:['Reputazione','Dice quanto piaci ai clienti, da 0 a 100. Sale con una buona ricetta e prezzi giusti. Scende se finisci le scorte o fai aspettare in coda. Più è alta, più gente viene.']};
+const REGOLE=`<p><b>Lo scopo.</b> Hai un banchetto di limonate. Fallo crescere fino a un’azienda che vale un milione di euro.</p><p><b>Ogni settimana fai 4 passi.</b></p><ol class="gui"><li>Guardi che tempo farà.</li><li>Prepari la ricetta.</li><li>Scegli il prezzo.</li><li>Compri gli ingredienti e apri il negozio.</li></ol><p style="margin-top:10px"><b>Con quello che guadagni</b> compri attrezzature, apri nuove sedi, assumi persone e ti allei con le altre catene. Queste sezioni si aprono una alla volta nelle prime settimane.</p><p><b>Perdi</b> se resti troppo in rosso per 4 settimane.</p><p style="margin:0"><b>Se non sai cosa fare,</b> premi «Come si fa?» accanto alla missione, oppure «Aiuto» in alto. La partita si salva da sola.</p>`;
+
+/* ---------- menu iniziale ---------- */
+function casa(){
+  UI.casa=true;document.body.classList.add('casa');$('casa').hidden=false;SC.w0='sole';SC.gente=[];salva();scrollTo(0,0);
+  $('casa').innerHTML=`<h1>Limonata S.r.l.</h1><p>Parti da un banchetto di limonate e costruisci un’azienda da un milione di euro.</p><div class="menu">${S?`<div class="part">La tua partita: ${esc(S.nome)}<br>Settimana ${S.t+1}, ${eu(S.cash)} in cassa</div><button class="big" data-a="continua">Continua</button><button class="s" data-a="regole">Come si gioca</button><button class="s" data-a="nuova">Nuova partita</button><button class="r" data-a="elimina">Elimina la partita</button>`:`<button class="big" data-a="nuova">Gioca</button><button class="s" data-a="regole">Come si gioca</button>`}</div><a href="index.html" id="torna">Tutti i giochi</a>`}
+function entra(){UI.casa=false;document.body.classList.remove('casa');$('casa').hidden=true;UI.vista=S.siti[0].id;UI.tab='negozio';UI.passo=0;UI.comprato=false;UI.q={};SC.gente=[];
+  S.sbl??=SBL.filter(x=>x[0]<=S.t).length;render();scrollTo(0,0);if(S.evento||S.avvisi.length||S.crisi)dopo()}
+
 function obiettivi(){const n=[];for(const o of OBIETTIVI)if(!S.ob[o[0]]&&o[2](S)){S.ob[o[0]]=S.t+1;n.push(o)}return n}
 
 /* ---------- finestre ---------- */
@@ -773,42 +855,57 @@ function consigli(W,meteo){
 
 async function gioca(){
   if(UI.gira)return;
-  if(!negozi(S).some(x=>unita(S,x)))return toast('Nessuna sede ha personale: assegna qualcuno in Sedi.');
-  if(!S.up.gestionale){const st=stima(S),scarsi=Object.keys(st.manca).filter(i=>S.stock[i].q<st.need[i]*.55&&st.need[i]>0);
-    if(scarsi.length&&!await chiedi('Hai poche scorte',`Ti mancano ${scarsi.map(i=>ING[i].n.toLowerCase()).join(', ')}. Se apri così perderai molte vendite.`,'Apro lo stesso','r'))return}
+  if(!negozi(S).some(x=>unita(S,x))){if(await finestra('<div class="top"><h2>Non c’è nessuno al banco</h2></div><div class="cor"><p>Nessuna sede ha personale. Vai in <b>Sedi e personale</b> e premi «Vai a lavorare qui» oppure +.</p></div>',[{l:'Portami lì'},{l:'Chiudi',c:'s'}])==0){AZ.tab('sedi');vaiSu()}return};
   UI.gira=true;UI.q={};const vis=sitoVista(),meteo=S.meteo,{W,log}=settimana(S);salva();
   const cassa0=W.cash;$('apri').disabled=true;$('salta').hidden=false;document.querySelector('#scena').scrollIntoView({block:'nearest'});scrollTo({top:0});
   let salta=false,sv;$('salta').onclick=()=>{salta=true;sv&&sv()};SC.gente=[];let inc=0,cl=0;
   for(let g=0;g<7&&!salta;g++){const G=log[g],z=G.siti[vis.id];SC.w0=G.d.w;if(z){SC.flusso=clamp(2+z.foot/900,1.5,9);SC.compra=clamp(z.n/Math.max(1,z.foot)*7+.08,.04,.8)*(z.n?1:0)}
     inc+=G.inc;for(const k in G.siti)cl+=G.siti[k].n;$('hud').innerHTML=`<span class="num">${GIORNI[g].charAt(0).toUpperCase()+GIORNI[g].slice(1)}, ${G.d.T}°</span>Incasso ${eu(inc)}, ${nu(cl)} vendite`;
     await new Promise(r=>{sv=r;setTimeout(r,fermo?350:1150)})}
-  UI.gira=false;SC.flusso=1.2;SC.compra=.25;SC.monete=[];$('salta').hidden=true;$('apri').disabled=false;render();
+  UI.gira=false;SC.flusso=1.2;SC.compra=.25;SC.monete=[];$('salta').hidden=true;$('apri').disabled=false;UI.tab='negozio';UI.passo=0;UI.comprato=false;render();
   const cs=consigli(W,meteo);
-  await finestra(`<div class="top"><b>Settimana del ${gma(dataDi(W.t))}</b><span class="num" style="display:block">${eu(W.utile)}</span>${W.utile<0?'di perdita netta':'di utile netto'}, con ${nu(W.ord)} vendite</div><div class="cor">${cascata(somma([W]))}${W.versa.length?`<p style="margin-top:12px"><b>Hai versato allo Stato:</b> ${W.versa.map(v=>v[0]+' '+eu(v[1])).join(', ')}. Era già contato nelle settimane passate, ma i soldi escono adesso.</p>`:''}${cs.length?`<div class="cons">${cs.map(c=>`<p>${c}</p>`).join('')}</div>`:''}</div>`,[{l:'Continua'}]);
+  const tasse=W.inps+W.imp,costi=W.ric-W.utile-tasse;
+  await finestra(`<div class="top"><b>Settimana ${W.t+1}: ${nu(W.ord)} vendite</b><h2 style="margin-top:4px">${W.utile<0?'Hai perso':'Hai guadagnato'}</h2><span class="num" style="display:block">${eu(Math.abs(W.utile))}</span></div><div class="cor"><div class="sem"><span>Hai venduto per<small>fatturato</small></span><span>${eu(W.ric)}</span><span>Hai speso<small>ingredienti, posto, personale, bollette</small></span><span>−${eu(costi)}</span><span>${tasse<0?'Tasse in meno':'Metti da parte per le tasse'}<small>imposte e contributi INPS</small></span><span>${tasse<0?'+':'−'}${eu(Math.abs(tasse))}</span><span class="f">${W.utile<0?'Perdita':'Ti restano'}<small>utile netto</small></span><span class="f ${W.utile<0?'male':'bene'}">${eu(W.utile)}</span></div>
+   ${W.versa.length?`<p style="margin-top:12px"><b>È scaduto un pagamento allo Stato:</b> ${W.versa.map(v=>v[0]+' '+eu(v[1])).join(', ')}. I soldi li avevi già messi da parte, ma escono dalla cassa adesso.</p>`:''}${cs.length?`<div class="cons"><p><b>Cosa dicono clienti e conti</b></p>${cs.map(c=>`<p>${c}</p>`).join('')}</div>`:''}<details><summary>Vedi tutti i conti</summary>${cascata(somma([W]))}</details></div>`,[{l:'Continua'}]);
   await dopo()}
 async function dopo(){
   while(S.avvisi.length){const a=S.avvisi.shift();salva();await avviso(a[0],a[1])}
   const nuovi=obiettivi();
   if(nuovi.some(o=>o[0]=='mil'))await avviso('Un milione di euro!',`${esc(S.nome)} vale più di 1.000.000 € netti. Hai cominciato con un banchetto e 3.000 € in cassa, ${S.t} settimane fa. Puoi continuare: ci sono ancora catene da comprare.`,'Continuo a giocare');
-  else if(nuovi.length)toast('Obiettivo raggiunto: '+nuovi[0][1]);
-  if(S.finita){await avviso('L’azienda è fallita',`Sei rimasto oltre il fido per 4 settimane e la banca ha chiuso i conti. Hai resistito ${S.t} settimane e il patrimonio era di ${eu(patrimonio(S))}. ${patrimonio(S)>0?'Avevi beni di valore, ma non contanti: succede anche alle aziende vere.':'Capita anche ai migliori imprenditori.'}`,'Ricomincio con quello che ho imparato');return nuova()}
+  else if(nuovi.length)toast('Missione completata: '+nuovi[0][1]);
+  if(S.finita){await avviso('L’azienda è fallita',`Sei rimasto oltre il fido per 4 settimane e la banca ha chiuso i conti. Hai resistito ${S.t} settimane e il patrimonio era di ${eu(patrimonio(S))}. ${patrimonio(S)>0?'Avevi beni di valore, ma non contanti: succede anche alle aziende vere.':'Capita anche ai migliori imprenditori.'}`,'Torna al menu');S=null;try{localStorage.removeItem(SAVE)}catch(e){}return casa()}
   if(S.crisi)await avviso('Sei oltre il fido',`Sei sotto di ${eu(-S.cash)} e la banca ti concede ${eu(fido(S))}. Hai ancora ${4-S.crisi} settimane: chiedi un prestito, vendi una sede o taglia i costi.`);
+  while(SBL[S.sbl]&&SBL[S.sbl][0]<=S.t){const b=SBL[S.sbl++];render();if(await finestra(`<div class="top"><b>Nuova sezione</b><h2>${b[2]}</h2></div><div class="cor"><p>${b[3]}</p></div>`,[{l:'Fammi vedere'},{l:'Dopo',c:'s'}])==0){UI.tab=b[1];render();$('t-'+b[1]).scrollIntoView({inline:'center',block:'nearest'})}}
   render();
   const ev=EVENTI.find(e=>e.id==S.evento);
   if(ev){const i=await finestra(`<div class="top"><h2>${ev.t}</h2></div><div class="cor"><p>${ev.x(S)}</p></div>`,ev.o);S.evento=null;const m=ev.o[i].f(S);render();await avviso(ev.t,m,'Continua');render()}
   salva()}
 
 async function nuova(){
-  let nome='';await new Promise(ok=>{dlg.innerHTML=`<div class="top"><h2 style="font-size:34px">Da un banchetto a un’azienda</h2></div><div class="cor"><p>Hai 18 anni e 5.000 € di risparmi. Con i primi 2.000 € ti sei messo in regola:</p><div class="due" style="margin-bottom:14px"><span>Banchetto, ombrellone e attrezzi</span><span>1.150 €</span><span>Registratore di cassa e POS</span><span>480 €</span><span>Permessi e corso di igiene HACCP</span><span>220 €</span><span>Partita IVA e Camera di Commercio</span><span>150 €</span><span class="t">Ti restano in cassa</span><span class="t">3.000 €</span></div><p>Ogni settimana compri le scorte, decidi ricetta e prezzi e apri. Poi investi, assumi, ti allei con i rivali. L’obiettivo è un milione di euro di patrimonio netto.</p><label for="nn">Come si chiama la tua attività?</label><br><input type="text" id="nn" maxlength="22" value="Limonata" style="width:100%"><div class="opz"><button id="via">Comincia</button></div></div>`;
-    if(!dlg.open)dlg.showModal();const v=()=>{nome=$('nn').value.trim();dlg.close();ok()};$('via').onclick=v;$('nn').onkeydown=e=>{if(e.key=='Enter')v()}});
-  S=nuovaPartita(nome);UI.vista=1;UI.q={};UI.tab='negozio';SC.key='';render()}
+  if(S&&!await chiedi('Cominciare una nuova partita?','La partita che hai adesso sarà cancellata.','Sì, nuova partita','r'))return;
+  const nome=await new Promise(ok=>{dlg.innerHTML=`<div class="top"><h2 style="font-size:32px">Nuova partita</h2></div><div class="cor"><p>Hai 18 anni e avevi 5.000 € di risparmi. Ne hai spesi 2.000 per banchetto, cassa e permessi. <b>Te ne restano 3.000 per cominciare.</b></p><label for="nn">Come si chiama la tua attività?</label><br><input type="text" id="nn" maxlength="22" value="Limonata" style="width:100%"><div class="opz"><button id="via">Comincia</button><button class="s" id="ind">Indietro</button></div></div>`;
+    if(!dlg.open)dlg.showModal();const v=n=>{dlg.close();ok(n)};$('via').onclick=()=>v($('nn').value.trim()||'Limonata');$('ind').onclick=()=>v(null);$('nn').onkeydown=e=>{if(e.key=='Enter')v($('nn').value.trim()||'Limonata')}});
+  if(nome==null)return;
+  S=nuovaPartita(nome);SC.key='';entra();
+  await avviso('La tua prima settimana','<b>Fai solo 4 cose:</b> guarda il tempo, prepara la ricetta, scegli il prezzo, compra gli ingredienti.</p><p>Segui il riquadro giallo e premi sempre il <b>pulsante giallo in basso</b>: ti porta al passo dopo.','Cominciamo')}
+const vaiSu=()=>{const n=$('pan');scrollTo({top:Math.max(0,n.getBoundingClientRect().top+scrollY-(S.t<1?0:52))})};
 
 /* ---------- comandi ---------- */
 const AZ={
+  regole(){avviso('Come si gioca',REGOLE)},nuova,continua:entra,
+  async elimina(){if(await chiedi('Eliminare la partita?',`${esc(S.nome)}, settimana ${S.t+1}: sarà cancellata per sempre.`,'Sì, elimina','r')){S=null;try{localStorage.removeItem(SAVE)}catch(e){}casa();toast('Partita eliminata.')}},
+  esci(){casa();toast('Partita salvata.')},
+  aiuto(){avviso('Aiuto: '+TABS.find(t=>t[0]==UI.tab)[1].toLowerCase(),AIUTO[UI.tab])},
+  cosa(k){avviso(...COSA[k])},
+  async come(){const o=OBIETTIVI.find(o=>!S.ob[o[0]]),c=COME[o[0]],ok=aperta(c[1]);const i=await finestra(`<div class="top"><b>Missione</b><h2>${o[1]}</h2></div><div class="cor"><p>${c[0]}</p>${ok?'':`<p class="nota">Questa sezione si apre alla settimana ${SBL.find(x=>x[1]==c[1])[0]+1}.</p>`}</div>`,ok?[{l:'Portami lì'},{l:'Chiudi',c:'s'}]:[{l:'Ho capito'}]);if(ok&&i==0){AZ.tab(c[1]);vaiSu()}},
+  passo(i){UI.passo=+i;UI.comprato=false;render();vaiSu()},
+  async veloce(){if(scarse().length)AZ.tutto();if(scarse().length){UI.passo=3;render();return vaiSu()}gioca()},
+  lostesso:()=>gioca(),
   tab(k){UI.tab=k;render();const n=document.querySelector('nav');if(n.getBoundingClientRect().top<=0)scrollTo({top:n.offsetTop});$('t-'+k).scrollIntoView({inline:'center',block:'nearest'})},
   qm(i){muovi(i,-1)},qp(i){muovi(i,1)},
   compra(i){const e=compra(S,i,+$('q-'+i).value||0);if(e)return toast(e);delete UI.q[i];render()},
-  tutto(){const m=stima(S).manca;let e;for(const i in m)if(m[i]&&(e=compra(S,i,m[i])))break;UI.q={};render();toast(e||'Scorte pronte per la settimana.')},
+  tutto(){const m=stima(S).manca,tot=Object.keys(m).reduce((a,i)=>a+prezzoIng(S,i,m[i]).pu*m[i],0),posso=Math.max(0,S.cash+fido(S)),f=tot>posso?posso/tot*.65:1; // se i soldi non bastano compra in proporzione
+    for(const i in m)if(m[i])compra(S,i,Math.floor(m[i]*f));UI.q={};UI.comprato=true;render();toast(f<1?'I soldi non bastavano: ho comprato quello che potevi permetterti.':'Scorte comprate. Ora puoi aprire il negozio.')},
   pub(i){S.pub=+i;render()},per(k){UI.per=k;render()},rv(k){UI.rv=k;render()},
   ass(i){S.siti.find(x=>x.id==i).add++;render()},
   async lic(i){const x=S.siti.find(x=>x.id==i);if(await chiedi('Licenziare una persona?',`Paghi due settimane di preavviso: ${eu(PAGA*2)}.`,'Licenzia','r')){licenzia(S,x);render()}},
@@ -825,11 +922,10 @@ const AZ={
   async riv(r){const p=prezzoRiv(S,r);if(!await chiedi('Comprare '+RIV[r].n+'?',`Paghi ${eu(p)}. Entro circa ${nu(p/(RIV[r].ebitda*.7))} anni di utili ti sei ripagato la spesa.`,'Firma il contratto'))return;const e=acquisisci(S,r);render();if(e)toast(e);else{await avviso('Acquisizione completata',RIV[r].n+' ora fa parte del tuo gruppo. Un concorrente in meno e un utile in più ogni settimana.');traguardi()}},
   prestito(){const v=+$('prest').value,e=prestito(S,v);render();toast(e||`La banca ti ha versato ${eu(v)}. Ora hai un debito.`)},
   rimborsa(){const e=rimborsa(S);render();toast(e||'Debito chiuso: niente più interessi.')},
-  async srl(){if(await chiedi('Aprire una S.r.l.?',`Notaio, registro imprese e pratiche: ${eu(COSTO_SRL)}. Da qui in poi versi l’IVA e paghi circa il 28% sull’utile. Con utili bassi il forfettario costa meno.`,'Vado dal notaio')){const e=apriSrl(S);render();toast(e||'Ora sei amministratore di una S.r.l.');traguardi()}},
-  async reset(){if(await chiedi('Ricominciare da zero?','La partita di adesso sarà cancellata.','Ricomincia','r'))nuova()}
+  async srl(){if(await chiedi('Aprire una S.r.l.?',`Notaio, registro imprese e pratiche: ${eu(COSTO_SRL)}. Da qui in poi versi l’IVA e paghi circa il 28% sull’utile. Con utili bassi il forfettario costa meno.`,'Vado dal notaio')){const e=apriSrl(S);render();toast(e||'Ora sei amministratore di una S.r.l.');traguardi()}}
 };
 function muovi(i,d){const e=$('q-'+i),q=+e.value||0,st=ING[i].step*(q>=ING[i].step*(d>0?20:21)?10:1);e.value=UI.q[i]=Math.max(0,q+d*st);vivi()}
-function traguardi(){const n=obiettivi();if(n.length){testata();salva();setTimeout(()=>toast('Obiettivo raggiunto: '+n[0][1]),1800)}}
+function traguardi(){const n=obiettivi();if(n.length){testata();salva();setTimeout(()=>toast('Missione completata: '+n[0][1]),1800)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||UI.gira)return;const [a,...r]=b.dataset.a.split(':');AZ[a](...r)});
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(UI.gira)return;
   if(d.r){S.ric[d.r]=+t.value;$('v-'+d.r).textContent=t.value+' g';$('bic').innerHTML=bicchiere();vivi()}
@@ -838,15 +934,17 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(UI.gira)re
   else if(t.id=='pb'){S.pb=+t.value;$('vpb').textContent=e2(S.pb)}
   else if(t.id=='prest')vivi()});
 document.addEventListener('change',e=>{const d=e.target.dataset;if(UI.gira)return;if(d.sp){const x=S.siti.find(x=>x.id==d.sp);x.spot=e.target.value;UI.vista=x.id;render()}else if(d.r||d.p||e.target.id=='pb')render()});
-$('apri').onclick=gioca;
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>S&&grafico(),150)});
+$('apri').onclick=()=>{if(UI.gira)return;if(UI.tab!='negozio'){AZ.tab('negozio');return vaiSu()}if(UI.passo<3)return AZ.passo(UI.passo+1);if(scarse().length&&!UI.comprato)return AZ.tutto();gioca()};
+document.addEventListener('toggle',e=>{if(e.target.id=='man')UI.man=e.target.open},true);
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>S&&!UI.casa&&grafico(),150)});
 document.fonts?.ready.then(()=>{SC.key=''});
 
 function avvia(dati){
   let s=dati&&dati.S;if(!s)try{s=JSON.parse(localStorage.getItem(SAVE))}catch(e){}
-  if(s&&s.v==1&&!s.finita){S=s;UI.vista=S.siti[0].id;render();if(S.evento||S.avvisi.length)dopo()}else nuova();
+  if(s&&s.v==1&&!s.finita)S=s;
+  if(dati&&dati.S&&!dati.casa)entra();else casa();
   requestAnimationFrame(disegna)}
-const caldo=window.claude?.hot;caldo?.snapshot?.(()=>({S}));
+const caldo=window.claude?.hot;caldo?.snapshot?.(()=>({S,casa:UI.casa}));
 if(caldo?.ready)caldo.ready(avvia);else avvia(caldo?.data);
 </script>
 </body>
